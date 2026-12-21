@@ -58,6 +58,30 @@ The only method that boots the unmodified client is **Intel SDE 10.17.0**. On to
 
 ## How to run — step by step
 
+### Quick start: double-click `FerroBridge.cmd`
+
+[`FerroBridge.cmd`](FerroBridge.cmd) (calls [`FerroBridge.ps1`](FerroBridge.ps1)) does the whole launch for you:
+
+1. Checks that the game install exists and that Easy Anti-Cheat is **not** running (it never starts EAC).
+2. Starts `RustDedicated.exe` hidden with `FERRITE_RUSTBOOT_OFFLINE=1`, `--no-online-backends -nosteam -insecure`, on UDP 28015 (or reuses a server already listening on that port), and waits for `Server startup complete` (~20–50 s, first run generates the world).
+3. Starts `RustClient.exe` under Intel SDE (`sde.exe -hsw -sync_avx512_state 0 -chip_check_disable 1 -- RustClient.exe`, Medal Vulkan layer disabled) and prints the `[Bootstrap]` stages live until the main menu appears.
+4. Prints the join hint (`PLAY → SEARCH → 127.0.0.1:28015 → Enter`).
+5. When the client exits, stops the server it started (the world and logs stay in `%LOCALAPPDATA%\FerroBridge`).
+
+Configuration (edit variables at the top of the `.cmd`, or run the `.ps1` yourself):
+
+```powershell
+# defaults: -GameDir I:\SteamLibrary\steamapps\common\RustStaging, SDE auto-detected
+powershell -NoProfile -ExecutionPolicy Bypass -File FerroBridge.ps1 `
+  -GameDir 'I:\SteamLibrary\steamapps\common\RustStaging' `
+  -SdeExe  'C:\sde\sde.exe' `
+  -Port 28015 -Seed 12345 -WorldSize 1000 -MaxPlayers 8
+```
+
+- Intel SDE auto-detection: `-SdeExe`, `%FERROBRIDGE_SDE%`, `%SDE_EXE%`, `sde*\sde.exe` next to the script, `C:\sde\sde.exe`, `I:\sde\sde.exe`.
+- Extra switches: `-NoServer` (only the client), `-NoClient` (only the server; leaves it running in the background), `-KeepServer` (keep the server after the client exits), `-DataDir <dir>` (default `%LOCALAPPDATA%\FerroBridge`).
+- The `.cmd` pauses at the end so you can read any error; the manual steps below explain what the launcher does.
+
 ### 0. Prerequisites
 
 1. Windows 11 x64 with a Vulkan-capable GPU.
@@ -159,6 +183,8 @@ Expected timeline (build 133092): Launch → `Bootstrap Startup` ~114 s, Initial
 ```
 README.md              this file
 LICENSE                MIT (Vortex Systems)
+FerroBridge.cmd        one-click launcher (double-click)
+FerroBridge.ps1        launcher logic (server + SDE client + cleanup)
 docs/                  English research reports
   PHASE2_RESEARCH.md, COMPATIBILITY_MATRIX.md, PERFORMANCE_COMPARISON.md, NEXT_STEPS.md
   PHASE3_RESEARCH.md, PHASE3_COMPATIBILITY_MATRIX.md, PHASE3_PERFORMANCE_COMPARISON.md,
