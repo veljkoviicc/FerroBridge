@@ -47,6 +47,16 @@ if ($eac) {
   throw ("Easy Anti-Cheat is running ({0}). Close it before using FerroBridge." -f (($eac | ForEach-Object { $_.ProcessName } | Select-Object -Unique) -join ', '))
 }
 
+# Informational only - nothing here is a whitelist. See docs/HARDWARE_SUPPORT.md.
+try {
+  $cpu = Get-CimInstance Win32_Processor -ErrorAction Stop | Select-Object -First 1 -ExpandProperty Name
+  if ($cpu) { Say ("Detected CPU: {0}" -f $cpu.Trim()) }
+  $gpus = @(Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -and $_.Name -notmatch 'Basic Display|Remote' } |
+    ForEach-Object { '{0} (driver {1})' -f $_.Name, $_.DriverVersion })
+  if ($gpus.Count -gt 0) { Say ("Detected GPU: {0}" -f ($gpus -join '; ')) }
+} catch { }
+
 New-Item -ItemType Directory -Force -Path $DataDir, (Join-Path $DataDir 'userdata'), (Join-Path $DataDir 'work') | Out-Null
 $serverLog = Join-Path $DataDir 'server.log'
 $serverPidFile = Join-Path $DataDir 'server.pid'

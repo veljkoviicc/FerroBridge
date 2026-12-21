@@ -35,6 +35,35 @@ The only method that boots the unmodified client is **Intel SDE 10.17.0**. On to
 
 ---
 
+## Hardware support (CPUs and GPUs)
+
+Full details, evidence levels and how to report new hardware: [`docs/HARDWARE_SUPPORT.md`](docs/HARDWARE_SUPPORT.md).
+Short version — **nothing is patched and there is no whitelist**; `RustClient.exe` is `.NET 11` NativeAOT for **x86-64-v3**
+(AVX2 + FMA3 + BMI1 + BMI2 + F16C), the server is ordinary `.NET 11` CoreCLR and runs natively on x86-64-v2.
+
+**CPUs**
+
+| CPU family | Runs the client | Status |
+|---|---|---|
+| Intel Haswell (4th gen, 2013)+, Xeon E5 v3/v4+, AMD Ryzen (Zen 1+) / EPYC — i.e. x86-64-v3 | Native, no SDE needed | Expected (not tested here) |
+| Intel Sandy Bridge (2nd gen), Ivy Bridge (3rd gen), Xeon E5 v1/v2 — x86-64-v2 + AVX1 | **Intel SDE** via FerroBridge | **Tested** on Xeon E5-2697 v2; Sandy Bridge expected |
+| Intel Nehalem / Westmere (2008–2010), AMD FX Bulldozer/Piledriver | Intel SDE (all AVX emulated; AMD hosts unverified) | Unverified |
+| Core 2 / Pentium (below x86-64-v2), ARM64, non-x86 | — | Not supported |
+
+**GPUs** (Vulkan is required; the GPU is never emulated)
+
+| GPU | Status |
+|---|---|
+| NVIDIA GTX 1080 Ti 11 GB, driver 581.57, Vulkan 1.4.312 | **Tested** (reference; in-world uses ~9.7 GB VRAM) |
+| Other NVIDIA Pascal / Turing / Ampere / Ada / Blackwell (GTX 10xx, RTX 20–50, TITAN) | Expected |
+| AMD Radeon GCN / RDNA, Intel Arc / Iris Xe (Vulkan 1.2+) | Unverified |
+| Maxwell / Kepler, < 8 GB VRAM, no Vulkan | Unverified / not supported |
+
+The launcher prints the detected CPU and GPU at start; the client prints a `CPU` / `GPU` block into
+`local\logs\client-*.log` (model, Vulkan API + driver, VRAM, SM) — include it when reporting results for untested hardware.
+
+---
+
 ## Quick results (measured)
 
 | Question | Answer | Evidence |
@@ -192,6 +221,7 @@ LICENSE                MIT (Vortex Systems)
 FerroBridge.cmd        one-click launcher (double-click)
 FerroBridge.ps1        launcher logic (server + SDE client + cleanup)
 docs/                  English research reports
+  HARDWARE_SUPPORT.md             <- CPU/GPU support matrix (tested / expected / unverified)
   PHASE2_RESEARCH.md, COMPATIBILITY_MATRIX.md, PERFORMANCE_COMPARISON.md, NEXT_STEPS.md
   PHASE3_RESEARCH.md, PHASE3_COMPATIBILITY_MATRIX.md, PHASE3_PERFORMANCE_COMPARISON.md,
   PHASE3_NEXT_STEPS.md
