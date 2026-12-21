@@ -4,6 +4,10 @@
 
 > **Found, researched and documented by Vortex Systems.**
 
+[![Download FerroBridge v1.0.0](https://img.shields.io/badge/Download-FerroBridge%20v1.0.0%20(zip)-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/veljkoviicc/FerroBridge/releases/latest/download/FerroBridge-v1.0.0.zip)
+
+**[Download the one-click launcher (FerroBridge-v1.0.0.zip)](https://github.com/veljkoviicc/FerroBridge/releases/latest/download/FerroBridge-v1.0.0.zip)** — extract, double-click `FerroBridge.cmd` (see [Quick start](#quick-start-double-click-ferrobridgecmd)). All downloads: [Releases](https://github.com/veljkoviicc/FerroBridge/releases).
+
 FerroBridge is a bridge for running the Rust *New Engine* (Ferrite) client on CPUs that lack the instruction sets its `.NET 11 NativeAOT` build requires (AVX2, FMA3, BMI1, BMI2, F16C) — here an **Ivy Bridge-EP** platform (2× Xeon E5-2697 v2, 48 logical CPUs, GTX 1080 Ti, Windows 11).
 The only method that boots the unmodified client is **Intel SDE 10.17.0**. On top of it, an offline dedicated-server setup using the shipped Ferrite server lets the SDE-emulated client **join a local server and enter the world**, reaching **27–41 FPS** in-world on the tested hardware.
 
@@ -59,6 +63,8 @@ The only method that boots the unmodified client is **Intel SDE 10.17.0**. On to
 ## How to run — step by step
 
 ### Quick start: double-click `FerroBridge.cmd`
+
+Download the launcher: **[FerroBridge-v1.0.0.zip](https://github.com/veljkoviicc/FerroBridge/releases/latest/download/FerroBridge-v1.0.0.zip)** (or use [`FerroBridge.cmd`](FerroBridge.cmd) + [`FerroBridge.ps1`](FerroBridge.ps1) from this repo). Extract the zip wherever you like and double-click `FerroBridge.cmd`; Intel SDE 10.17.0 must be available (put `sde.exe` at `C:\sde\sde.exe`, or pass `-SdeExe <path>` as shown below). If Windows shows a "protected your PC" prompt for the downloaded file, choose "More info" → "Run anyway" (or right-click the zip → Properties → Unblock before extracting).
 
 [`FerroBridge.cmd`](FerroBridge.cmd) (calls [`FerroBridge.ps1`](FerroBridge.ps1)) does the whole launch for you:
 
