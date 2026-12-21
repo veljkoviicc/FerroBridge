@@ -1,0 +1,22 @@
+
+
+experiment                : rust_client_native
+method                    : native
+config                    : native
+threads                   : 7
+affinity                  : 0
+iterations                : 
+elapsed_ms                : 9800
+ops_per_sec               : 
+bootstrap_seconds         : 
+reached_menu              : False
+peak_working_set_mb       : 212
+avg_cpu_pct_of_48_logical : -37.1
+avg_cpu_freq_perf_pct     : 110.2
+sde_args                  : 
+log_file                  : 
+exit_code                 : 
+notes                     : 
+
+
+

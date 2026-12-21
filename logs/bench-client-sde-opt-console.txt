@@ -1,0 +1,22 @@
+
+
+experiment                : rust_client_sde
+method                    : intel_sde_10.17.0
+config                    : future_opt
+threads                   : 130
+affinity                  : 0
+iterations                : 
+elapsed_ms                : 134023
+ops_per_sec               : 
+bootstrap_seconds         : 
+reached_menu              : True
+peak_working_set_mb       : 3652
+avg_cpu_pct_of_48_logical : 3.1
+avg_cpu_freq_perf_pct     : 110.1
+sde_args                  : -future -sync_avx512_state 0 -chip_check_disable 1
+log_file                  : I:\SteamLibrary\steamapps\common\RustStaging\local\logs\client-2026-12-21_17-37-13.log
+exit_code                 : 
+notes                     : 
+
+
+

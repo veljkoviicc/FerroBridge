@@ -1,0 +1,18 @@
+LAUNCH 2026-12-21T21:22:34.0780760+01:00 config=hsw_opt_nomedal_p4stay
+[21:22:34.092] LAUNCH args=-hsw -sync_avx512_state 0 -chip_check_disable 1 -- I:\SteamLibrary\steamapps\common\RustStaging\RustClient.exe
+[21:23:04.900] NEW_LOG=I:\SteamLibrary\steamapps\common\RustStaging\local\logs\client-2026-12-21_21-22-59.log
+[21:24:41.639] STAGE 21:24:37.623 [Bootstrap] Initializing Steam
+[21:24:47.688] STAGE 21:24:45.770 [Bootstrap] Loading Game Manifest
+[21:24:53.738] STAGE 21:24:52.449 [Bootstrap] DONE!
+[21:24:59.789] STAGE 21:24:57.941 [Bootstrap] Bootstrap Tier0
+[21:25:36.064] STAGE 21:25:34.188 [Bootstrap] Bootstrap Config
+[21:25:42.114] STAGE 21:25:41.049 [Bootstrap] Loading Items
+[21:25:48.177] STAGE 21:25:48.105 [Bootstrap] Initializing Items
+[21:25:54.229] STAGE 21:25:50.038 [Bootstrap] Loading External Systems
+[21:26:00.283] STAGE 21:25:56.357 [Bootstrap] Loading Engine UI
+[21:26:06.336] STAGE 21:26:05.084 [Bootstrap] Loading Manifest Assets
+[21:28:01.328] STAGE 21:27:59.927 [Bootstrap] Loading Menu UI
+[21:28:07.377] STAGE 21:28:03.303 [Bootstrap] Loading Menu Background
+[21:28:13.433] STAGE 21:28:12.215 [Bootstrap] Done
+[21:28:13.453] MENU_REACHED elapsed=339.4s
+[21:28:19.503] STAGE 21:28:13.551 [Bootstrap] completed in 222.58s

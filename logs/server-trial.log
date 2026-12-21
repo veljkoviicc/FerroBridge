@@ -1,0 +1,174 @@
+21:14:26.465 Tracy is off: ferrite_tracy.dll isn't built: run native/build.sh (native/build.ps1 on Windows), or build native/ferrite_tracy on its own.
+21:14:27.688 ferrite-server (ship build), pid 27080: 16 Hz fixed tick, 256 fps target
+21:14:28.266 Profiler Disabled!
+21:14:29.148 3D Noise requires higher shader capabilities (Shader Model 3.5 / OpenGL ES 3.0), which are not available on the current platform: graphicsShaderLevel (current/required) = 30 / 35
+21:14:29.229 Bootstrap Startup
+21:14:29.508 [CrashSessionMarker]{"SessionStartUtc":"2026-12-21T20:14:29.2474443Z","Release":"main#133092-6812d5","UserId":null,"UserName":null,"Tags":{"memory":"191gb","operatingSystem":"Windows 11  (10.0.26200) 64bit","batteryStatus":"Unknown","deviceModel":"ProLiant ML350p Gen8","processorType":"Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz","graphicsDeviceName":"Null Device","graphicsMemorySize":"0gb","scene":"Bootstrap","qualitylevel":"0","realm":"SERVER","official":"false","modded":"false"},"LastServerDisconnectUtc":null}
+21:14:29.577 System
+	Name: PROLIANT
+	OS:   Windows 11  (10.0.26200) 64bit
+
+CPU
+	Model:  Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz
+	Cores:  48
+	Memory: 196573 MB
+
+GPU
+	Model:  Null Device
+	API:    NULL 1.0 [1.0]
+	Memory: 128 MB
+	SM:     30
+
+Process
+	Memory:   175 MB
+
+Mono
+	Collects: 10
+	Memory:   14 MB
+
+
+
+21:14:29.579 [Bootstrap] Loading Game Manifest
+21:14:29.774 Manifest Metadata Loaded
+	42817 pooled strings
+	17581 prefab properties
+	430 effect categories
+	2439 entity names
+
+21:14:29.775 [Bootstrap] Loading Game Manifest done in 0.20s
+21:14:29.775 [Bootstrap] DONE!
+21:14:29.780 [Bootstrap] DONE! done in 0.01s
+21:14:29.780 [Bootstrap] Running Self Check
+21:14:29.787 [Bootstrap] Running Self Check done in 0.01s
+21:14:29.788 [Bootstrap] Bootstrap Tier0
+21:14:30.638 Protocol: 2638.291.1
+Build Date: 12/21/2026 18:33:00
+Engine Version: 16547-c0d0cc729
+Changeset: 133092-6812d5
+Branch: main
+21:14:30.674 Command Line: "I:\SteamLibrary\steamapps\common\RustStaging\server\RustDedicated.exe" "-batchmode" "+server.port" "28015" "+server.identity" "compat_local" "+server.hostname" "CompatLocal" "+server.seed" "12345" "+server.worldsize" "1000" "+server.maxplayers" "8" "+server.level" "Procedural" "Map" "+minidump_path" "C:\compat-research\phase4-local-server\userdata\crashes" 
+21:14:30.683 Setup unity update hooks
+21:14:30.793 Command 'batchmode' not found
+21:14:30.817 server.port: "28015"
+21:14:30.817 server.identity: "compat_local"
+21:14:30.817 server.hostname: "CompatLocal"
+21:14:30.817 server.seed: "12345"
+21:14:30.817 server.worldsize: "1000"
+21:14:30.817 server.maxplayers: "8"
+21:14:30.818 server.level: "Procedural"
+21:14:30.818 Command 'minidump_path' not found
+21:14:30.818 [Bootstrap] Bootstrap Tier0 done in 1.03s
+21:14:30.818 [Bootstrap] Bootstrap Systems
+21:14:30.932 [Bootstrap] Bootstrap Systems done in 0.11s
+21:14:30.932 [Bootstrap] Bootstrap Config
+21:14:30.937 Command 'batchmode' not found
+21:14:30.942 server.port: "28015"
+21:14:30.942 server.identity: "compat_local"
+21:14:30.942 server.hostname: "CompatLocal"
+21:14:30.942 server.seed: "12345"
+21:14:30.942 server.worldsize: "1000"
+21:14:30.942 server.maxplayers: "8"
+21:14:30.942 server.level: "Procedural"
+21:14:30.942 Command 'minidump_path' not found
+21:14:30.945 Server Config Loaded
+21:14:30.965 Config Saved
+21:14:30.983 Failed to load file, a default relay_cfg.json has been created in the cfg folder
+21:14:30.991 Command 'batchmode' not found
+21:14:30.991 server.port: "28015"
+21:14:30.991 server.identity: "compat_local"
+21:14:30.991 server.hostname: "CompatLocal"
+21:14:30.991 server.seed: "12345"
+21:14:30.991 server.worldsize: "1000"
+21:14:30.991 server.maxplayers: "8"
+21:14:30.991 server.level: "Procedural"
+21:14:30.991 Command 'minidump_path' not found
+21:14:30.991 [Bootstrap] Bootstrap Config done in 0.06s
+21:14:30.991 [Bootstrap] Loading Items
+21:14:32.211 Loading Items Took: 1.2133639 seconds
+21:14:32.315 Building Items Took: 1.3173173 seconds / Items: 1328 / Blueprints: 674
+21:14:32.335 Skinnable Warmup
+21:14:33.138 Manifest Assets Loaded
+169 skinnable objects
+21:14:33.138 Initializing Nexus
+21:14:33.147 Nexus endpoint and/or secret key is not set, not starting nexus connection
+21:14:33.151 Loading Scene
+21:14:33.288 [CrashSessionMarker]{"SessionStartUtc":"2026-12-21T20:14:29.2474443Z","Release":"main#133092-6812d5","UserId":null,"UserName":null,"Tags":{"memory":"191gb","operatingSystem":"Windows 11  (10.0.26200) 64bit","batteryStatus":"Unknown","deviceModel":"ProLiant ML350p Gen8","processorType":"Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz","graphicsDeviceName":"Null Device","graphicsMemorySize":"0gb","scene":"EmptyLastScene","qualitylevel":"0","realm":"SERVER","official":"false","modded":"false"},"LastServerDisconnectUtc":null}
+21:14:33.365 Scene 'Procedural' couldn't be loaded because it isn't in the build settings.
+Ferrite.Loading.SceneLoading.QueueLoad(String sceneName, Int32 buildIndex, LoadSceneParameters parameters, Boolean immediate) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Loading\SceneLoading.cs:line 65
+Ferrite.SceneManagement.SceneManager.LoadSceneAsync(String sceneName, LoadSceneMode mode) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Scenes\SceneManager.cs:line 163
+LevelManager.LoadLevelAsync(String strName, Boolean keepLoadingScreenOpen, Boolean showLoadingScreen, Boolean keepServerScene)+MoveNext() in Assets/Scripts/Game/LevelManager.cs:line 157
+Ferrite.Lifecycle.Coroutines.Step(Coroutine co) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Coroutines\Coroutines.cs:line 65
+Ferrite.Lifecycle.Coroutines.Resume(Coroutine co, Int32 version) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Coroutines\Coroutines.cs:line 166
+Ferrite.Lifecycle.DelayedCalls.Run(Delayed& d) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\DelayedCalls.cs:line 310
+Ferrite.Lifecycle.DelayedCalls.Pass(Boolean routines, Boolean fixedStep) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\DelayedCalls.cs:line 256
+Ferrite.Lifecycle.DelayedCalls.DynamicPass(Boolean routines) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\DelayedCalls.cs:line 205
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.Update() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 183
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1048
+Ferrite.Host.EngineHost.CallAll(IHostSystem[] systems, String[] names, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 951
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 488
+Ferrite.Host.EngineHost.RunFrame() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 391
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:14:33.370 Failed to load level: Procedural
+LevelManager.LoadLevelAsync(String strName, Boolean keepLoadingScreenOpen, Boolean showLoadingScreen, Boolean keepServerScene)+MoveNext() in Assets/Scripts/Game/LevelManager.cs:line 160
+Ferrite.Lifecycle.Coroutines.Step(Coroutine co) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Coroutines\Coroutines.cs:line 65
+Ferrite.Lifecycle.Coroutines.Resume(Coroutine co, Int32 version) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Coroutines\Coroutines.cs:line 166
+Ferrite.Lifecycle.DelayedCalls.Run(Delayed& d) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\DelayedCalls.cs:line 310
+Ferrite.Lifecycle.DelayedCalls.Pass(Boolean routines, Boolean fixedStep) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\DelayedCalls.cs:line 256
+Ferrite.Lifecycle.DelayedCalls.DynamicPass(Boolean routines) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\DelayedCalls.cs:line 205
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.Update() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 183
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1048
+Ferrite.Host.EngineHost.CallAll(IHostSystem[] systems, String[] names, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 951
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 488
+Ferrite.Host.EngineHost.RunFrame() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 391
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:14:33.522 Asset Warmup (1/9306)
+21:14:35.526 Asset Warmup (43/9306)
+21:14:37.528 Asset Warmup (2320/9306)
+21:14:39.544 Asset Warmup (5512/9306)
+21:14:41.546 Asset Warmup (9007/9306)
+21:14:42.114 Asset Warmup (9306/9306)
+21:14:42.115 [8.7s] asset_warmup
+21:14:42.119 
+*******************************************************
+**                                                   **
+** RCON password length is very insecure.            **
+** Support for passwords less than 8 characters may  **
+** be removed in the future.                         **
+**                                                   **
+*******************************************************
+
+21:14:42.122 
+*******************************************************
+**                                                   **
+** RCON password is very insecure, RCON is disabled. **
+**                                                   **
+*******************************************************
+
+21:14:43.552 Couldn't load server/compat_local/emptylastscene.1000.12345.291.sav - file doesn't exist
+21:14:43.612 Spawning 0 entities from map
+21:14:43.612 	done.
+21:14:43.612 Postprocessing 0 entities from map
+21:14:43.612 	done.
+21:14:43.616 Missing EnvSync - creating
+21:14:43.658 Missing CommunityEntity - creating
+21:14:43.663 Missing ResourceDepositManager - creating
+21:14:43.671 Object reference not set to an instance of an object.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at NetworkVisibilityGrid.PositionToLayer(Single x, Single y, Single z, EntityNetworkRange range) in Assets/Scripts/Networking/NetworkVisibilityGrid.cs:line 345
+   at NetworkVisibilityGrid.GetID(Vector3 vPos, EntityNetworkRange range) in Assets/Scripts/Networking/NetworkVisibilityGrid.cs:line 557
+   at NetworkVisibilityGrid.GetGroup(Vector3 vPos, EntityNetworkRange range) in Assets/Scripts/Networking/NetworkVisibilityGrid.cs:line 746
+   at Network.Visibility.Manager.GetGroup(Vector3 vPos, EntityNetworkRange range) in Assets/Plugins/Facepunch.Network/Visibility.cs:line 346
+   at Network.Networkable.UpdateGroups(Vector3 position, EntityNetworkRange range) in Assets/Plugins/Facepunch.Network/Networkable.cs:line 132
+   at BaseNetworkable.UpdateNetworkGroup() in Assets/Scripts/Entity/BaseNetworkable/BaseNetworkable.Server.cs:line 804
+   at BaseEntity.UpdateNetworkGroup() in Assets/Scripts/Entity/BaseEntity/BaseEntity.Server.cs:line 569
+   at BaseNetworkable.Spawn() in Assets/Scripts/Entity/BaseNetworkable/BaseNetworkable.Server.cs:line 71
+   at BaseEntity.Spawn() in Assets/Scripts/Entity/BaseEntity/BaseEntity.Server.cs:line 302
+   at ServerMgr.CreateImportantEntity[T](String prefabName, Vector3 position) in Assets/Scripts/Server/ServerMgr.cs:line 362
+   at ServerMgr.CreateImportantEntities() in Assets/Scripts/Server/ServerMgr.cs:line 305
+   at ServerMgr.Initialize(Boolean loadSave, String saveFile, Boolean allowOutOfDateSaves, Boolean skipInitialSpawn) in Assets/Scripts/Server/ServerMgr.cs:line 116
+   at Bootstrap.StartServer(Boolean doLoad, String saveFileOverride, Boolean allowOutOfDateSaves)+MoveNext() in Assets/Scripts/Game/Bootstrap/Bootstrap.cs:line 1029
+   at Ferrite.Lifecycle.Coroutines.Step(Coroutine co) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Coroutines\Coroutines.cs:line 65
+21:14:43.679 rust-boot: boot ended: fatal: Object reference not set to an instance of an object. escaped Bootstrap's start-up
+21:14:43.763 [Bootstrap] completed in 14.53s

@@ -1,0 +1,9 @@
+*.exe
+*.pdb
+*.zip
+*.tar.xz
+sde-external-*/
+.zigvenv/
+userdata/
+work/
+*.pid

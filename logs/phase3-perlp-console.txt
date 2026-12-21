@@ -1,0 +1,41 @@
+ENV: VK_LOADER_LAYERS_DISABLE=VK_LAYER_MEDAL_CAPTURE_V2
+LAUNCH 21:08:23.748 config=hsw_opt_nomedal_perlp args=-hsw -sync_avx512_state 0 -chip_check_disable 1 -- I:\SteamLibrary\steamapps\common\RustStaging\RustClient.exe
+[29.0s] NEW_LOG=I:\SteamLibrary\steamapps\common\RustStaging\local\logs\client-2026-12-21_21-08-48.log
+[311.5s] MENU_REACHED: 21:13:34.879 [Bootstrap] Done
+=== KEY MILESTONES ===
+21:09:30.604 ferrite-client: NVIDIA GeForce GTX 1080 Ti (discrete, NVIDIA 581.57, Vulkan 1.4.312), the device made on the render thread, VK_EXT_device_fault on
+21:09:30.610 ferrite-client: implicit Vulkan layers, wrapping every Vulkan call: VK_LAYER_NV_optimus, VK_LAYER_NV_present
+21:10:12.870 Bootstrap Startup
+	API:    Vulkan 1.4.312 [NVIDIA 581.57]
+21:10:28.475 [Bootstrap] Initializing Steam done in 9.78s
+21:10:35.532 [Bootstrap] Loading Game Manifest done in 7.06s
+21:10:35.532 [Bootstrap] DONE!
+21:10:37.688 [Bootstrap] DONE! done in 2.16s
+21:10:42.421 [Bootstrap] Running Self Check done in 4.73s
+21:11:13.135 [Bootstrap] Bootstrap Tier0 done in 30.71s
+21:11:14.418 [Bootstrap] Bootstrap Systems done in 1.28s
+21:11:21.436 [Bootstrap] Bootstrap Config done in 7.02s
+21:11:28.126 [Bootstrap] Loading Items done in 6.69s
+21:11:28.205 [Bootstrap] Initializing Items done in 0.08s
+21:11:28.273 [Bootstrap] Reading Menu Data done in 0.07s
+21:11:28.843 [Bootstrap] Loading Client done in 0.57s
+21:11:29.726 [Bootstrap] Loading Performance System done in 0.88s
+21:11:29.834 [Bootstrap] Loading Sound System done in 0.11s
+21:11:30.199 [Bootstrap] Loading Music System done in 0.36s
+21:11:30.332 [Bootstrap] Loading Streaming System done in 0.13s
+21:11:35.765 [Bootstrap] Loading External Systems done in 5.43s
+21:11:36.563 [Bootstrap] Loading Game UI done in 0.80s
+21:11:47.360 [Bootstrap] Loading Engine UI done in 10.80s
+21:11:53.014 [Bootstrap] Loading Manifest Assets done in 5.61s
+21:11:55.437 [Bootstrap] Loading Menu UI done in 2.42s
+21:13:32.664 [Bootstrap] Loading Menu Background done in 97.23s
+21:13:32.746 [Bootstrap] Loading Asset Scenes done in 0.05s
+21:13:34.765 [Bootstrap] Waiting For Background Video done in 2.02s
+21:13:34.878 [Bootstrap] Finalizing done in 0.11s
+21:13:34.879 [Bootstrap] Done
+21:13:36.197 [Bootstrap] completed in 203.32s
+=== SUMMARY ===
+config=hsw_opt_nomedal_perlp reached_menu=True elapsed_s=316.6 peak_ws_mb=5884.3 samples=44 perlp_rows=2112
+SAMPLES_CSV: C:\compat-research\PHASE3_CLIENT_PERLP_SAMPLES_hsw_opt_nomedal_perlp.csv
+PERLP_CSV: C:\compat-research\PHASE3_CLIENT_PERLP_CPU_hsw_opt_nomedal_perlp.csv
+CLEANUP: stopped test SDE process tree PID=31200

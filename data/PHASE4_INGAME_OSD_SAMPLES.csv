@@ -1,0 +1,26 @@
+time,foreground,fps,gpu_pct,cpu_pct,lat_ms,state_note,shot
+21:44:09,Rust,28,100,24,0,"sleeping screen (char asleep after bear death), ERRORS overlay Missing vendor list",shots/shot-214409.png
+21:44:32,Rust,28,100,24,0,"in-world beach, char lying on sand, just woken",shots/shot-214432.png
+21:45:02,Rust,41,78,24,0,"in-world running uphill (motion)",shots/shot-214502.png
+21:45:22,Rust,27,95,24,0,"inventory open over blurred world",shots/shot-214522.png
+21:45:41,Rust,34,100,22,0,"in-game settings SCREEN page (max fps 240, vsync off, 2560x1440 fullscreen)",shots/shot-214541.png
+21:46:10,Rust,35,100,11,0,"osd strip only",shots/osd-214610.png
+21:46:39,Rust,48,30,15,0,"dark screen (after You died 21:46:32)",shots/osd-214639.png
+21:46:58,Rust,79,27,11,0,"dark screen",shots/osd-214658.png
+21:47:17,Rust,76,65,11,0,"dark screen",shots/osd-214717.png
+21:47:36,Rust,82,20,15,0,"dark screen",shots/osd-214736.png
+21:47:55,Rust,30,100,7,0,"in-world motion blur",shots/osd-214755.png
+21:48:15,Rust,40,100,8,0,"fire/death screen background",shots/osd-214815.png
+21:48:30,Rust,40,100,16,0,"in-world with lit torch near outpost",shots/shot-214830.png
+21:49:01,Rust,39,100,9,0,"fire/death screen background",shots/osd-214901.png
+21:49:20,Rust,40,100,9,0,"fire/death screen background",shots/osd-214920.png
+21:49:40,Rust,40,100,7,0,"in-world grass",shots/osd-214940.png
+21:49:59,Discord(alt-tab),85,30,14,0,"game in background while Discord focused",shots/osd-214959.png
+21:50:18,Discord(alt-tab),87,25,13,0,"game in background while Discord focused",shots/osd-215018.png
+21:50:37,Rust,41,100,9,0,"in-world sky/tree",shots/osd-215037.png
+21:50:56,Rust,32,100,7,0,"in-world sky",shots/osd-215056.png
+21:51:15,Rust,35,100,8,0,"in-world sky",shots/osd-215115.png
+21:52:21,Rust,34,100,10,0,"in-world water background (fresh spawn)",shots/osd-215221.png
+21:52:27,Rust,28,100,11,0,"in-world beach running with hammer (motion)",shots/shot-215227.png
+21:53:00,Rust,24,100,13,0,"inventory open near harbor crates (dark)",shots/osd-215300.png
+21:53:01,Rust,24,100,11,0,"inventory open over world",shots/shot-215301.png

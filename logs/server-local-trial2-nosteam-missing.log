@@ -1,0 +1,190 @@
+21:16:34.856 Tracy is off: ferrite_tracy.dll isn't built: run native/build.sh (native/build.ps1 on Windows), or build native/ferrite_tracy on its own.
+21:16:36.053 ferrite-server (ship build), pid 32688: 16 Hz fixed tick, 256 fps target
+21:16:36.621 Profiler Disabled!
+21:16:36.702 Set managed directory to 'I:\SteamLibrary\steamapps\common\RustStaging\server\bin'
+21:16:36.702 Set harmony directory to 'I:/SteamLibrary/steamapps/common/RustStaging/server/data\..\HarmonyMods'
+21:16:37.490 3D Noise requires higher shader capabilities (Shader Model 3.5 / OpenGL ES 3.0), which are not available on the current platform: graphicsShaderLevel (current/required) = 30 / 35
+21:16:37.600 Bootstrap Startup
+21:16:37.876 [CrashSessionMarker]{"SessionStartUtc":"2026-12-21T20:16:37.6184326Z","Release":"main#133092-6812d5","UserId":null,"UserName":null,"Tags":{"memory":"191gb","operatingSystem":"Windows 11  (10.0.26200) 64bit","batteryStatus":"Unknown","deviceModel":"ProLiant ML350p Gen8","processorType":"Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz","graphicsDeviceName":"Null Device","graphicsMemorySize":"0gb","scene":"Bootstrap","qualitylevel":"0","realm":"SERVER","official":"false","modded":"false"},"LastServerDisconnectUtc":null}
+21:16:37.924 System
+	Name: PROLIANT
+	OS:   Windows 11  (10.0.26200) 64bit
+
+CPU
+	Model:  Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz
+	Cores:  48
+	Memory: 196573 MB
+
+GPU
+	Model:  Null Device
+	API:    NULL 1.0 [1.0]
+	Memory: 128 MB
+	SM:     30
+
+Process
+	Memory:   177 MB
+
+Mono
+	Collects: 5
+	Memory:   19 MB
+
+
+
+21:16:37.926 [Bootstrap] Loading Game Manifest
+21:16:38.119 Manifest Metadata Loaded
+	42817 pooled strings
+	17581 prefab properties
+	430 effect categories
+	2439 entity names
+
+21:16:38.119 [Bootstrap] Loading Game Manifest done in 0.19s
+21:16:38.119 [Bootstrap] DONE!
+21:16:38.124 [Bootstrap] DONE! done in 0.00s
+21:16:38.124 [Bootstrap] Running Self Check
+21:16:38.132 [Bootstrap] Running Self Check done in 0.01s
+21:16:38.132 [Bootstrap] Bootstrap Tier0
+21:16:38.975 Protocol: 2638.291.1
+Build Date: 12/21/2026 18:33:00
+Engine Version: 16547-c0d0cc729
+Changeset: 133092-6812d5
+Branch: main
+21:16:39.007 Command Line: "I:\SteamLibrary\steamapps\common\RustStaging\server\RustDedicated.exe" "-batchmode" "+server.port" "28015" "+server.identity" "compat_local" "+server.hostname" "CompatLocal" "+server.seed" "12345" "+server.worldsize" "1000" "+server.maxplayers" "8" "+server.saveinterval" "120" "+server.level" "Procedural Map" "+minidump_path" "C:\compat-research\phase4-local-server\userdata\crashes" 
+21:16:39.014 Setup unity update hooks
+21:16:39.029 Command 'batchmode' not found
+21:16:39.051 server.port: "28015"
+21:16:39.052 server.identity: "compat_local"
+21:16:39.052 server.hostname: "CompatLocal"
+21:16:39.052 server.seed: "12345"
+21:16:39.052 server.worldsize: "1000"
+21:16:39.052 server.maxplayers: "8"
+21:16:39.052 server.saveinterval: "120"
+21:16:39.052 server.level: "Procedural Map"
+21:16:39.053 Command 'minidump_path' not found
+21:16:39.053 [Bootstrap] Bootstrap Tier0 done in 0.92s
+21:16:39.053 [Bootstrap] Bootstrap Systems
+21:16:39.171 [Bootstrap] Bootstrap Systems done in 0.12s
+21:16:39.171 [Bootstrap] Bootstrap Config
+21:16:39.176 Command 'batchmode' not found
+21:16:39.180 server.port: "28015"
+21:16:39.180 server.identity: "compat_local"
+21:16:39.180 server.hostname: "CompatLocal"
+21:16:39.180 server.seed: "12345"
+21:16:39.180 server.worldsize: "1000"
+21:16:39.180 server.maxplayers: "8"
+21:16:39.180 server.saveinterval: "120"
+21:16:39.180 server.level: "Procedural Map"
+21:16:39.180 Command 'minidump_path' not found
+21:16:39.211 Server Config Loaded
+21:16:39.268 Command 'batchmode' not found
+21:16:39.268 server.port: "28015"
+21:16:39.268 server.identity: "compat_local"
+21:16:39.268 server.hostname: "CompatLocal"
+21:16:39.268 server.seed: "12345"
+21:16:39.268 server.worldsize: "1000"
+21:16:39.268 server.maxplayers: "8"
+21:16:39.268 server.saveinterval: "120"
+21:16:39.268 server.level: "Procedural Map"
+21:16:39.268 Command 'minidump_path' not found
+21:16:39.268 [Bootstrap] Bootstrap Config done in 0.10s
+21:16:39.268 [Bootstrap] Loading Items
+21:16:40.488 Loading Items Took: 1.2127989 seconds
+21:16:40.549 Building Items Took: 1.2741892000000001 seconds / Items: 1328 / Blueprints: 674
+21:16:40.567 Skinnable Warmup
+21:16:41.317 Manifest Assets Loaded
+169 skinnable objects
+21:16:41.317 Initializing Nexus
+21:16:41.325 Nexus endpoint and/or secret key is not set, not starting nexus connection
+21:16:41.328 Loading Scene
+21:16:41.540 [CrashSessionMarker]{"SessionStartUtc":"2026-12-21T20:16:37.6184326Z","Release":"main#133092-6812d5","UserId":null,"UserName":null,"Tags":{"memory":"191gb","operatingSystem":"Windows 11  (10.0.26200) 64bit","batteryStatus":"Unknown","deviceModel":"ProLiant ML350p Gen8","processorType":"Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz","graphicsDeviceName":"Null Device","graphicsMemorySize":"0gb","scene":"EmptyLastScene","qualitylevel":"0","realm":"SERVER","official":"false","modded":"false"},"LastServerDisconnectUtc":null}
+21:16:42.266 [CrashSessionMarker]{"SessionStartUtc":"2026-12-21T20:16:37.6184326Z","Release":"main#133092-6812d5","UserId":null,"UserName":null,"Tags":{"memory":"191gb","operatingSystem":"Windows 11  (10.0.26200) 64bit","batteryStatus":"Unknown","deviceModel":"ProLiant ML350p Gen8","processorType":"Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz","graphicsDeviceName":"Null Device","graphicsMemorySize":"0gb","scene":"Procedural Map","qualitylevel":"0","realm":"SERVER","official":"false","modded":"false"},"LastServerDisconnectUtc":null}
+21:16:42.409 Asset Warmup (1/9306)
+21:16:44.417 Asset Warmup (296/9306)
+21:16:46.422 Asset Warmup (4289/9306)
+21:16:48.428 Asset Warmup (6866/9306)
+21:16:49.602 Asset Warmup (9306/9306)
+21:16:49.607 [7.3s] asset_warmup
+21:16:49.612 
+*******************************************************
+**                                                   **
+** RCON password length is very insecure.            **
+** Support for passwords less than 8 characters may  **
+** be removed in the future.                         **
+**                                                   **
+*******************************************************
+
+21:16:49.615 
+*******************************************************
+**                                                   **
+** RCON password is very insecure, RCON is disabled. **
+**                                                   **
+*******************************************************
+
+21:16:49.620 Generating procedural map of size 1000 with seed 12345
+21:16:54.580 [4.4s] Terrain Erosion
+21:16:57.230 [2.5s] Harbors
+21:16:58.745 [1.5s] Fishing Villages
+21:17:02.559 [3.4s] Main Monuments
+21:17:02.904 [0.3s] Tunnel Entrances
+21:17:05.238 [2.3s] Tunnels
+21:17:05.844 [0.5s] Tiny Monuments
+21:17:06.650 [0.3s] Ice Lakes
+21:17:07.848 [0.7s] Caves
+21:17:08.868 [0.8s] Underwater Labs
+21:17:10.350 [0.6s] Coastal Rocks
+21:17:12.816 [1.9s] Lighthouses
+21:17:13.481 [0.3s] Procedural Objects
+21:17:13.839 [24.0s] Processing World
+21:17:14.581 [0.7s] Saving World
+21:17:15.229 Generated ocean patrol path with node count: 88
+21:17:15.233 [0.6s] Ocean Patrol Paths
+21:17:15.780 [0.3s] Cleaning Up
+21:17:15.996 Couldn't load server/compat_local/proceduralmap.1000.12345.291.sav - file doesn't exist
+21:17:16.092 Spawning 399 entities from map
+21:17:16.519 	done.
+21:17:16.519 Postprocessing 399 entities from map
+21:17:16.529 	done.
+21:17:17.385 Missing EnvSync - creating
+21:17:17.388 Missing CommunityEntity - creating
+21:17:17.392 Missing ResourceDepositManager - creating
+21:17:17.394 Missing RelationshipManager - creating
+21:17:17.725 Missing ClanManager - creating
+21:17:17.727 Clan manager will use backend type: local
+21:17:17.728 Missing TreeManager - creating
+21:17:17.746 Missing GlobalNetworkHandler - creating
+21:17:17.749 Starting to load entities into GlobalNetworkHandler...
+21:17:17.751 Took 1ms to load entities into GlobalNetworkHandler
+21:17:17.751 Missing CopyPasteEntity - creating
+21:17:17.753 Missing BuriedItems - creating
+21:17:17.759 Missing PowergridManager - creating
+21:17:17.763 Missing GhostPhoneConversationProvider - creating
+21:17:17.768 Missing DeepSeaManager - creating
+21:17:17.926 [RustNav] No navmesh loaded from save, building navmesh now
+21:17:17.940 [RustNav] Dropped 5629 of 8836 tiles for sitting more than 100m out to sea.
+21:17:18.033 Initializing 1752 entity links
+21:17:18.037 	done, restored 0 from save.
+21:17:18.141 Initializing 89 stability supports
+21:17:18.141 	done.
+21:17:18.348 Initializing 1003 entity save caches
+21:17:18.534 	done.
+21:17:18.634 Gamemode Convar :
+21:17:18.635 No Gamemode.
+21:17:19.219 Preparing Occlusion Grid (500, 100, 500)
+21:17:19.292 Processing 68 batches(8660 broadphase cells total)...
+21:17:21.365 Initialized 25000000 occlusion sub-chunks - took 2.1466081s
+21:17:22.879 [Rust.MapCache] Map uploaded to backend: https://files.facepunch.com/rust/maps/64b39965184d82d8958ef08932c5f00f3bb8456e71f5494902886df134e1d6b7/proceduralmap.1000.0.291_64b39965184d82d8958ef08932c5f00f.map
+21:17:22.888 Refused to load steam_api64 for Facepunch.Steamworks.Win64: online backends aren't allowed in this process
+21:17:22.922 Couldn't initialize Steam Server ('steam_api64' reaches an online backend (Steam's, Epic's or Discord's), and this process doesn't allow those (ferrite-server --no-online-backends), so it wasn't loaded. A server without them runs with -nosteam for Steam and -insecure for EAC (docs/server/services.md).)
+21:17:22.925 Object reference not set to an instance of an object.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at Steamworks.SteamInventory.GetDefinitions()
+   at Steamworks.SteamInventory.LoadDefinitions()
+   at Steamworks.SteamInventory.LoadItemDefinitions()
+   at Rust.Platform.Steam.SteamPlatform.Initialize(IPlatformHooks hooks) in Assets/Plugins/Rust.Platform.Steam/SteamPlatform.cs:line 125
+   at ServerMgr.StartSteamServer() in Assets/Scripts/Server/ServerMgr.cs:line 373
+   at ServerMgr.OpenConnection(Boolean useSteamServer) in Assets/Scripts/Server/ServerMgr.cs:line 171
+   at Bootstrap.StartServer(Boolean doLoad, String saveFileOverride, Boolean allowOutOfDateSaves)+MoveNext() in Assets/Scripts/Game/Bootstrap/Bootstrap.cs:line 1160
+   at Ferrite.Lifecycle.Coroutines.Step(Coroutine co) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Coroutines\Coroutines.cs:line 65
+21:17:22.952 rust-boot: boot ended: fatal: Object reference not set to an instance of an object. escaped Bootstrap's start-up
+21:17:23.091 [RustNav] Disposing navmesh...
+21:17:23.416 (the line "[RustNav] Disposing navmesh..." above repeated 5 times in 0.3 s; last at frame 897)
+21:17:23.413 Host stopped after 897 frames (47.3 s)

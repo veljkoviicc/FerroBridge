@@ -1,0 +1,908 @@
+21:19:23.672 Tracy is off: ferrite_tracy.dll isn't built: run native/build.sh (native/build.ps1 on Windows), or build native/ferrite_tracy on its own.
+21:19:24.833 ferrite-server (ship build), pid 9284: 16 Hz fixed tick, 256 fps target
+21:19:25.392 Profiler Disabled!
+21:19:25.471 Set managed directory to 'I:\SteamLibrary\steamapps\common\RustStaging\server\bin'
+21:19:25.471 Set harmony directory to 'I:/SteamLibrary/steamapps/common/RustStaging/server/data\..\HarmonyMods'
+21:19:26.235 3D Noise requires higher shader capabilities (Shader Model 3.5 / OpenGL ES 3.0), which are not available on the current platform: graphicsShaderLevel (current/required) = 30 / 35
+21:19:26.334 Bootstrap Startup
+21:19:26.678 [CrashSessionMarker]{"SessionStartUtc":"2026-12-21T20:19:26.4303966Z","Release":"main#133092-6812d5","UserId":null,"UserName":null,"Tags":{"memory":"191gb","operatingSystem":"Windows 11  (10.0.26200) 64bit","batteryStatus":"Unknown","deviceModel":"ProLiant ML350p Gen8","processorType":"Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz","graphicsDeviceName":"Null Device","graphicsMemorySize":"0gb","scene":"Bootstrap","qualitylevel":"0","realm":"SERVER","official":"false","modded":"false"},"LastServerDisconnectUtc":null}
+21:19:26.726 System
+	Name: PROLIANT
+	OS:   Windows 11  (10.0.26200) 64bit
+
+CPU
+	Model:  Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz
+	Cores:  48
+	Memory: 196573 MB
+
+GPU
+	Model:  Null Device
+	API:    NULL 1.0 [1.0]
+	Memory: 128 MB
+	SM:     30
+
+Process
+	Memory:   176 MB
+
+Mono
+	Collects: 10
+	Memory:   14 MB
+
+
+
+21:19:26.729 [Bootstrap] Loading Game Manifest
+21:19:26.921 Manifest Metadata Loaded
+	42817 pooled strings
+	17581 prefab properties
+	430 effect categories
+	2439 entity names
+
+21:19:26.921 [Bootstrap] Loading Game Manifest done in 0.19s
+21:19:26.922 [Bootstrap] DONE!
+21:19:26.926 [Bootstrap] DONE! done in 0.00s
+21:19:26.926 [Bootstrap] Running Self Check
+21:19:26.934 [Bootstrap] Running Self Check done in 0.01s
+21:19:26.934 [Bootstrap] Bootstrap Tier0
+21:19:27.763 Protocol: 2638.291.1
+Build Date: 12/21/2026 18:33:00
+Engine Version: 16547-c0d0cc729
+Changeset: 133092-6812d5
+Branch: main
+21:19:27.796 Command Line: "I:\SteamLibrary\steamapps\common\RustStaging\server\RustDedicated.exe" "-batchmode" "-nosteam" "-insecure" "+server.port" "28015" "+server.identity" "compat_local" "+server.hostname" "CompatLocal" "+server.seed" "12345" "+server.worldsize" "1000" "+server.maxplayers" "8" "+server.saveinterval" "120" "+server.level" "Procedural Map" "+minidump_path" "C:\compat-research\phase4-local-server\userdata\crashes" 
+21:19:27.803 Setup unity update hooks
+21:19:27.817 Command 'batchmode' not found
+21:19:27.817 Command 'nosteam' not found
+21:19:27.817 Command 'insecure' not found
+21:19:27.839 server.port: "28015"
+21:19:27.840 server.identity: "compat_local"
+21:19:27.840 server.hostname: "CompatLocal"
+21:19:27.840 server.seed: "12345"
+21:19:27.840 server.worldsize: "1000"
+21:19:27.841 server.maxplayers: "8"
+21:19:27.841 server.saveinterval: "120"
+21:19:27.841 server.level: "Procedural Map"
+21:19:27.841 Command 'minidump_path' not found
+21:19:27.841 [Bootstrap] Bootstrap Tier0 done in 0.91s
+21:19:27.841 [Bootstrap] Bootstrap Systems
+21:19:27.955 [Bootstrap] Bootstrap Systems done in 0.11s
+21:19:27.955 [Bootstrap] Bootstrap Config
+21:19:27.960 Command 'batchmode' not found
+21:19:27.965 Command 'nosteam' not found
+21:19:27.965 Command 'insecure' not found
+21:19:27.965 server.port: "28015"
+21:19:27.965 server.identity: "compat_local"
+21:19:27.965 server.hostname: "CompatLocal"
+21:19:27.965 server.seed: "12345"
+21:19:27.965 server.worldsize: "1000"
+21:19:27.965 server.maxplayers: "8"
+21:19:27.965 server.saveinterval: "120"
+21:19:27.965 server.level: "Procedural Map"
+21:19:27.965 Command 'minidump_path' not found
+21:19:27.997 Server Config Loaded
+21:19:28.052 Command 'batchmode' not found
+21:19:28.052 Command 'nosteam' not found
+21:19:28.052 Command 'insecure' not found
+21:19:28.052 server.port: "28015"
+21:19:28.052 server.identity: "compat_local"
+21:19:28.052 server.hostname: "CompatLocal"
+21:19:28.052 server.seed: "12345"
+21:19:28.052 server.worldsize: "1000"
+21:19:28.052 server.maxplayers: "8"
+21:19:28.052 server.saveinterval: "120"
+21:19:28.052 server.level: "Procedural Map"
+21:19:28.052 Command 'minidump_path' not found
+21:19:28.052 [Bootstrap] Bootstrap Config done in 0.10s
+21:19:28.052 [Bootstrap] Loading Items
+21:19:29.250 Loading Items Took: 1.1900026000000001 seconds
+21:19:29.309 Building Items Took: 1.2496212 seconds / Items: 1328 / Blueprints: 674
+21:19:29.327 Skinnable Warmup
+21:19:30.052 Manifest Assets Loaded
+169 skinnable objects
+21:19:30.052 Initializing Nexus
+21:19:30.060 Nexus endpoint and/or secret key is not set, not starting nexus connection
+21:19:30.064 Loading Scene
+21:19:30.320 [CrashSessionMarker]{"SessionStartUtc":"2026-12-21T20:19:26.4303966Z","Release":"main#133092-6812d5","UserId":null,"UserName":null,"Tags":{"memory":"191gb","operatingSystem":"Windows 11  (10.0.26200) 64bit","batteryStatus":"Unknown","deviceModel":"ProLiant ML350p Gen8","processorType":"Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz","graphicsDeviceName":"Null Device","graphicsMemorySize":"0gb","scene":"EmptyLastScene","qualitylevel":"0","realm":"SERVER","official":"false","modded":"false"},"LastServerDisconnectUtc":null}
+21:19:30.970 [CrashSessionMarker]{"SessionStartUtc":"2026-12-21T20:19:26.4303966Z","Release":"main#133092-6812d5","UserId":null,"UserName":null,"Tags":{"memory":"191gb","operatingSystem":"Windows 11  (10.0.26200) 64bit","batteryStatus":"Unknown","deviceModel":"ProLiant ML350p Gen8","processorType":"Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz","graphicsDeviceName":"Null Device","graphicsMemorySize":"0gb","scene":"Procedural Map","qualitylevel":"0","realm":"SERVER","official":"false","modded":"false"},"LastServerDisconnectUtc":null}
+21:19:31.122 Asset Warmup (1/9306)
+21:19:33.129 Asset Warmup (351/9306)
+21:19:35.135 Asset Warmup (4520/9306)
+21:19:37.138 Asset Warmup (7288/9306)
+21:19:38.127 Asset Warmup (9306/9306)
+21:19:38.133 [7.2s] asset_warmup
+21:19:38.138 
+*******************************************************
+**                                                   **
+** RCON password length is very insecure.            **
+** Support for passwords less than 8 characters may  **
+** be removed in the future.                         **
+**                                                   **
+*******************************************************
+
+21:19:38.141 
+*******************************************************
+**                                                   **
+** RCON password is very insecure, RCON is disabled. **
+**                                                   **
+*******************************************************
+
+21:19:38.146 Generating procedural map of size 1000 with seed 12345
+21:19:39.444 [1.0s] Spawning World
+21:19:39.827 [0.4s] Processing World
+21:19:39.839 Loaded ocean patrol path from cache with node count: 88
+21:19:40.269 [0.4s] Finalizing World
+21:19:40.657 Couldn't load server/compat_local/proceduralmap.1000.12345.291.sav - file doesn't exist
+21:19:40.731 Spawning 399 entities from map
+21:19:41.181 	done.
+21:19:41.181 Postprocessing 399 entities from map
+21:19:41.189 	done.
+21:19:42.128 Missing EnvSync - creating
+21:19:42.131 Missing CommunityEntity - creating
+21:19:42.142 Missing ResourceDepositManager - creating
+21:19:42.144 Missing RelationshipManager - creating
+21:19:42.149 Missing ClanManager - creating
+21:19:42.152 Clan manager will use backend type: local
+21:19:42.152 Missing TreeManager - creating
+21:19:42.169 Missing GlobalNetworkHandler - creating
+21:19:42.171 Starting to load entities into GlobalNetworkHandler...
+21:19:42.173 Took 0ms to load entities into GlobalNetworkHandler
+21:19:42.173 Missing CopyPasteEntity - creating
+21:19:42.175 Missing BuriedItems - creating
+21:19:42.180 Missing PowergridManager - creating
+21:19:42.184 Missing GhostPhoneConversationProvider - creating
+21:19:42.189 Missing DeepSeaManager - creating
+21:19:42.349 [RustNav] No navmesh loaded from save, building navmesh now
+21:19:42.361 [RustNav] Dropped 5629 of 8836 tiles for sitting more than 100m out to sea.
+21:19:42.455 Initializing 1778 entity links
+21:19:42.460 	done, restored 0 from save.
+21:19:42.564 Initializing 89 stability supports
+21:19:42.564 	done.
+21:19:42.770 Initializing 1006 entity save caches
+21:19:42.951 	done.
+21:19:43.051 Gamemode Convar :
+21:19:43.051 No Gamemode.
+21:19:43.423 Loaded 51597 occlusion sub-chunks from file - took 0.0258904 seconds
+21:19:44.685 [Rust.MapCache] Map uploaded to backend: https://files.facepunch.com/rust/maps/64b39965184d82d8958ef08932c5f00f3bb8456e71f5494902886df134e1d6b7/proceduralmap.1000.1797884233850.291_64b39965184d82d8958ef08932c5f00f.map
+21:19:44.687 SteamServer Initialized
+21:19:45.015 Server startup complete
+21:19:45.078 [Bootstrap] completed in 18.66s
+21:19:45.261 The handle is invalid.
+System.IO.IOException: The handle is invalid.
+   at System.ConsolePal.GetBufferInfo(Boolean throwOnNoConsole, Boolean& succeeded)
+   at System.ConsolePal.GetBufferInfo()
+   at System.ConsolePal.get_BufferWidth()
+   at System.Console.get_BufferWidth()
+   at Terminal.ConsoleWindow.GetSize(Int32& columns, Int32& rows) in Assets/Scripts/Engine/Windows/ConsoleWindow.cs:line 302
+   at Terminal.ConsoleInput.get_lineWidth() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 32
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285
+21:19:45.526 [Rust.MapCache-Images] Image uploaded to backend: https://files.facepunch.com/rust/map-images/4ad7fe984ab806b8e12513afd10cf91605ea0be5257ef291a56e35f3e459173e/proceduralmap.1000.1797884233850.291_4ad7fe984ab806b8e12513afd10cf916.jpg
+21:19:48.292 (the IOException in ConsolePal.GetBufferInfo above repeated 8 times in 3.0 s; last at frame 839)
+21:19:48.289 The handle is invalid.
+System.IO.IOException: The handle is invalid.
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285
+21:19:48.991 (the IOException in ConsoleInput.get_valid above repeated once in 0.7 s; last at frame 912)
+21:19:48.991 [RustNav] Navmesh 'assets/bundled/prefabs/autospawn/monument/underwater_lab/underwater_lab_a.prefab' is now fully built in 8.55 seconds (40 tiles).
+21:19:49.308 (the IOException in ConsoleInput.get_valid above repeated once in 0.3 s; last at frame 953)
+21:19:49.308 [RustNav] Navmesh 'assets/bundled/prefabs/autospawn/monument/offshore/oilrig_1.prefab' is now fully built in 8.89 seconds (324 tiles).
+21:19:49.428 [RustNav] Navmesh 'assets/bundled/prefabs/autospawn/monument/offshore/oilrig_2.prefab' is now fully built in 9.00 seconds (289 tiles).
+21:19:55.200 (the IOException in ConsoleInput.get_valid above repeated 17 times in 5.9 s; last at frame 1,914)
+21:19:55.200 [RustNav] Navmesh 'default' is now fully built in 12.85 seconds (8836 tiles).
+21:19:55.203 [RustNav] Navmesh 'assets/prefabs/missions/portal/xmasgingerbreaddungeon.prefab' is now fully built in 13.28 seconds (100 tiles).
+21:19:55.208 [RustNav] Navmesh 'assets/prefabs/missions/portal/xmasgingerbreaddungeon.prefab' is now fully built in 13.29 seconds (100 tiles).
+21:19:55.394 (the IOException in ConsoleInput.get_valid above repeated once in 0.2 s; last at frame 1,991)
+21:19:55.394 Checking for new Steam Item Definitions..
+21:19:55.395 Object reference not set to an instance of an object.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at Steamworks.SteamInventory.GetDefinitions()
+   at Steamworks.SteamInventory.LoadDefinitions()
+   at Steamworks.SteamInventory.LoadItemDefinitions()
+   at Rust.Platform.Steam.SteamPlatform.RefreshItemDefinitions() in Assets/Plugins/Rust.Platform.Steam/SteamPlatform.Inventory.cs:line 17
+   at ServerMgr.UpdateItemDefinitions() in Assets/Scripts/Server/ServerMgr.cs:line 384
+   at Ferrite.Generated.Lifecycle.S_ServerMgr.SendCore(ScriptType self, MonoBehaviour target, String name, Object value, Boolean& called)
+   at Ferrite.Lifecycle.Invokes.Fire(InvokeRecord record, Int32 version, Double due) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\Invokes.cs:line 47
+21:19:55.475 assets/prefabs/npc/gingerbread/gingerbread_dungeon.prefab failed to load AI design!
+BaseAIBrain.LoadAIDesign(AIDesign design, BasePlayer player, Int32 index) in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 295
+BaseAIBrain.InitializeAI() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 572
+ScientistBrain.InitializeAI() in Assets/Rust.Ai/Agents/NPCPlayer/HumanNPC/ScientistBrain.cs:line 35
+BaseAIBrain.Start() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 524
+Ferrite.Generated.Lifecycle.S_ScientistBrain.Invoke(MonoBehaviour target, ScriptMessage message) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ScientistBrain.g.cs:line 24
+Ferrite.Lifecycle.ScriptRunner.StartNow(MonoBehaviour m) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 420
+Ferrite.Lifecycle.ScriptRunner.DrainStarts() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 358
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.LateUpdate() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 196
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1051
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 505
+Ferrite.Host.EngineHost.RunFrame() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 391
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:19:55.478 assets/prefabs/npc/gingerbread/gingerbread_meleedungeon.prefab failed to load AI design!
+BaseAIBrain.LoadAIDesign(AIDesign design, BasePlayer player, Int32 index) in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 295
+BaseAIBrain.InitializeAI() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 572
+ScientistBrain.InitializeAI() in Assets/Rust.Ai/Agents/NPCPlayer/HumanNPC/ScientistBrain.cs:line 35
+BaseAIBrain.Start() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 524
+Ferrite.Generated.Lifecycle.S_ScientistBrain.Invoke(MonoBehaviour target, ScriptMessage message) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ScientistBrain.g.cs:line 24
+Ferrite.Lifecycle.ScriptRunner.StartNow(MonoBehaviour m) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 420
+Ferrite.Lifecycle.ScriptRunner.DrainStarts() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 358
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.LateUpdate() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 196
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1051
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 505
+Ferrite.Host.EngineHost.RunFrame() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 391
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:19:55.479 (the error "assets/prefabs/npc/gingerbread/gingerbread_dungeon.prefab failed to load AI desi…" above repeated 2 times in 0.0 s; last at frame 2,002)
+21:19:55.479 (the error "assets/prefabs/npc/gingerbread/gingerbread_meleedungeon.prefab failed to load AI…" above repeated 2 times in 0.0 s; last at frame 2,002)
+21:19:55.479 assets/rust.ai/agents/npcplayer/humannpc/tunneldweller/npc_tunneldweller.prefab failed to load AI design!
+BaseAIBrain.LoadAIDesign(AIDesign design, BasePlayer player, Int32 index) in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 295
+BaseAIBrain.InitializeAI() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 572
+ScientistBrain.InitializeAI() in Assets/Rust.Ai/Agents/NPCPlayer/HumanNPC/ScientistBrain.cs:line 35
+BaseAIBrain.Start() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 524
+Ferrite.Generated.Lifecycle.S_ScientistBrain.Invoke(MonoBehaviour target, ScriptMessage message) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ScientistBrain.g.cs:line 24
+Ferrite.Lifecycle.ScriptRunner.StartNow(MonoBehaviour m) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 420
+Ferrite.Lifecycle.ScriptRunner.DrainStarts() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 358
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.LateUpdate() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 196
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1051
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 505
+Ferrite.Host.EngineHost.RunFrame() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 391
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:19:55.484 (the error "assets/prefabs/npc/gingerbread/gingerbread_dungeon.prefab failed to load AI desi…" above repeated 4 times in 0.0 s; last at frame 2,002)
+21:19:55.484 (the error "assets/prefabs/npc/gingerbread/gingerbread_meleedungeon.prefab failed to load AI…" above repeated 8 times in 0.0 s; last at frame 2,002)
+21:19:55.484 (the error "assets/rust.ai/agents/npcplayer/humannpc/tunneldweller/npc_tunneldweller.prefab …" above repeated 5 times in 0.0 s; last at frame 2,002)
+21:19:55.484 assets/rust.ai/agents/npcplayer/humannpc/underwaterdweller/npc_underwaterdweller.prefab failed to load AI design!
+BaseAIBrain.LoadAIDesign(AIDesign design, BasePlayer player, Int32 index) in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 295
+BaseAIBrain.InitializeAI() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 572
+ScientistBrain.InitializeAI() in Assets/Rust.Ai/Agents/NPCPlayer/HumanNPC/ScientistBrain.cs:line 35
+BaseAIBrain.Start() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 524
+Ferrite.Generated.Lifecycle.S_ScientistBrain.Invoke(MonoBehaviour target, ScriptMessage message) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ScientistBrain.g.cs:line 24
+Ferrite.Lifecycle.ScriptRunner.StartNow(MonoBehaviour m) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 420
+Ferrite.Lifecycle.ScriptRunner.DrainStarts() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 358
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.LateUpdate() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 196
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1051
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 505
+Ferrite.Host.EngineHost.RunFrame() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 391
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:19:56.402 (the error "assets/rust.ai/agents/npcplayer/humannpc/underwaterdweller/npc_underwaterdweller…" above repeated 5 times in 0.9 s; last at frame 2,199)
+21:19:56.402 (the IOException in ConsoleInput.get_valid above repeated 3 times in 1.0 s; last at frame 2,188)
+21:19:56.402 (the error "assets/rust.ai/agents/npcplayer/humannpc/tunneldweller/npc_tunneldweller.prefab …" above repeated 3 times in 0.9 s; last at frame 2,199)
+21:19:56.402 assets/rust.ai/agents/npcplayer/humannpc/scientist/scientistnpc_junkpile_pistol.prefab failed to load AI design!
+BaseAIBrain.LoadAIDesign(AIDesign design, BasePlayer player, Int32 index) in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 295
+BaseAIBrain.InitializeAI() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 572
+ScientistBrain.InitializeAI() in Assets/Rust.Ai/Agents/NPCPlayer/HumanNPC/ScientistBrain.cs:line 35
+BaseAIBrain.Start() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 524
+Ferrite.Generated.Lifecycle.S_ScientistBrain.Invoke(MonoBehaviour target, ScriptMessage message) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ScientistBrain.g.cs:line 24
+Ferrite.Lifecycle.ScriptRunner.StartNow(MonoBehaviour m) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 420
+Ferrite.Lifecycle.ScriptRunner.DrainStarts() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 358
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.LateUpdate() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 196
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1051
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 505
+Ferrite.Host.EngineHost.RunFrame() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 391
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:20:56.968 (the error "assets/rust.ai/agents/npcplayer/humannpc/scientist/scientistnpc_junkpile_pistol.…" above repeated once in 61 s; last at frame 2,199)
+21:20:56.968 (the IOException in ConsoleInput.get_valid above repeated 181 times in 61 s; last at frame 16,630)
+21:21:25.896 (the IOException in ConsoleInput.get_valid above repeated 87 times in 29 s; last at frame 23,589)
+21:21:25.896 Saved 1,007 ents, cache(0.01), write(0.02), disk(0.01), navmesh(0.00).
+21:21:25.897 Saving complete
+21:22:25.971 (the IOException in ConsoleInput.get_valid above repeated 180 times in 60 s; last at frame 37,955)
+21:23:26.371 (the IOException in ConsoleInput.get_valid above repeated 182 times in 60 s; last at frame 52,486)
+21:23:26.371 Saved 1,007 ents, cache(0.00), write(0.00), disk(0.01), navmesh(0.00).
+21:23:26.371 Saving complete
+21:24:26.976 (the IOException in ConsoleInput.get_valid above repeated 181 times in 61 s; last at frame 66,964)
+21:24:45.229 (the IOException in ConsoleInput.get_valid above repeated 55 times in 18 s; last at frame 71,364)
+21:24:45.229 Failed to determine public IP address for Rust+ while setting up registration. Disabling Rust+ features because we wouldn't know what IP to tell Rust+ to connect to.
+CompanionServer.Server.PostInitializeServer() in Assets/Scripts/Server/CompanionServer/Server.cs:line 189
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.ExecutionContextCallback(Object s)
+System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.MoveNext(Thread threadPoolThread, Flags flags)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.MoveNext(Thread threadPoolThread)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.MoveNext()
+System.Threading.Tasks.AwaitTaskContinuation.<>c.<.cctor>b__17_0(Object state)
+System.Threading.Tasks.AwaitTaskContinuation.RunCallback(ContextCallback callback, Object state, Task& currentTask)
+System.Threading.Tasks.Task.RunContinuations(Object continuationObject)
+System.Threading.Tasks.Task`1.TrySetResult(TResult result)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetExistingTaskResult(Task`1 task, TResult result)
+System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1.SetResult(TResult result)
+ConVar.App.GetPublicIPAsync(CancellationToken cancellationToken) in Assets/Scripts/ConsoleCommands/app.cs:line 225
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.ExecutionContextCallback(Object s)
+System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.MoveNext(Thread threadPoolThread, Flags flags)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.MoveNext(Thread threadPoolThread)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.MoveNext()
+Ferrite.Host.MainThread.Run(List`1 running, Int64& ticks) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\MainThread.cs:line 227
+Ferrite.Host.MainThread.RunTasks() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\MainThread.cs:line 165
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.Update() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 186
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1048
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 488
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:24:48.445 The handle is invalid. (still repeating: 899 times since 21:19:48, written in full every 5 min)
+System.IO.IOException: The handle is invalid.
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285
+21:25:26.862 (the IOException in ConsoleInput.get_valid above repeated 115 times in 38 s; last at frame 81,334)
+21:25:26.862 Saved 1,007 ents, cache(0.00), write(0.00), disk(0.01), navmesh(0.00).
+21:25:26.863 Saving complete
+21:26:26.974 (the IOException in ConsoleInput.get_valid above repeated 180 times in 60 s; last at frame 95,705)
+21:27:26.977 (the IOException in ConsoleInput.get_valid above repeated 180 times in 60 s; last at frame 110,075)
+21:27:27.335 (the IOException in ConsoleInput.get_valid above repeated once in 0.4 s; last at frame 110,155)
+21:27:27.335 Saved 1,007 ents, cache(0.00), write(0.00), disk(0.01), navmesh(0.00).
+21:27:27.335 Saving complete
+21:28:27.965 (the IOException in ConsoleInput.get_valid above repeated 182 times in 61 s; last at frame 124,687)
+21:29:27.798 (the IOException in ConsoleInput.get_valid above repeated 179 times in 60 s; last at frame 138,994)
+21:29:27.797 Saved 1,007 ents, cache(0.00), write(0.00), disk(0.01), navmesh(0.00).
+21:29:27.798 Saving complete
+21:29:48.541 The handle is invalid. (still repeating: 1,799 times since 21:19:48, written in full every 5 min)
+System.IO.IOException: The handle is invalid.
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285
+21:30:48.966 (the IOException in ConsoleInput.get_valid above repeated 181 times in 60 s; last at frame 158,487)
+21:31:28.293 (the IOException in ConsoleInput.get_valid above repeated 118 times in 39 s; last at frame 167,898)
+21:31:28.293 Saved 1,007 ents, cache(0.00), write(0.00), disk(0.02), navmesh(0.00).
+21:31:28.294 Saving complete
+21:32:28.968 (the IOException in ConsoleInput.get_valid above repeated 182 times in 61 s; last at frame 182,426)
+21:33:28.758 (the IOException in ConsoleInput.get_valid above repeated 179 times in 60 s; last at frame 196,743)
+21:33:28.758 Saved 1,007 ents, cache(0.00), write(0.00), disk(0.01), navmesh(0.00).
+21:33:28.758 Saving complete
+21:34:28.972 (the IOException in ConsoleInput.get_valid above repeated 181 times in 60 s; last at frame 211,195)
+21:34:48.629 The handle is invalid. (still repeating: 2,699 times since 21:19:48, written in full every 5 min)
+System.IO.IOException: The handle is invalid.
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285
+21:35:29.344 (the IOException in ConsoleInput.get_valid above repeated 122 times in 41 s; last at frame 225,646)
+21:35:29.344 Saved 1,007 ents, cache(0.00), write(0.00), disk(0.03), navmesh(0.00).
+21:35:29.345 Saving complete
+21:36:29.964 (the IOException in ConsoleInput.get_valid above repeated 182 times in 61 s; last at frame 240,173)
+21:37:29.847 (the IOException in ConsoleInput.get_valid above repeated 179 times in 60 s; last at frame 254,477)
+21:37:29.847 Saved 1,007 ents, cache(0.00), write(0.00), disk(0.02), navmesh(0.00).
+21:37:29.848 Saving complete
+21:38:03.002 (the IOException in ConsoleInput.get_valid above repeated 99 times in 33 s; last at frame 262,353)
+21:38:03.002 Object reference not set to an instance of an object.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at Steamworks.SteamServer.BeginAuthSession(Byte[] data, SteamId steamid)
+   at Rust.Platform.Steam.SteamPlatform.BeginPlayerSession(UInt64 userId, Byte[] authToken) in Assets/Plugins/Rust.Platform.Steam/SteamPlatform.Server.cs:line 94
+   at Auth_Steam.Run(Connection connection)+MoveNext() in Assets/Scripts/Server/Auth_Steam.cs:line 48
+   at Ferrite.Lifecycle.Coroutines.Step(Coroutine co) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Coroutines\Coroutines.cs:line 65
+21:39:03.972 (the IOException in ConsoleInput.get_valid above repeated 183 times in 61 s; last at frame 276,960)
+21:39:30.397 (the IOException in ConsoleInput.get_valid above repeated 79 times in 26 s; last at frame 283,280)
+21:39:30.397 Saved 1,007 ents, cache(0.00), write(0.02), disk(0.02), navmesh(0.00).
+21:39:30.398 Saving complete
+21:39:48.734 The handle is invalid. (still repeating: 3,599 times since 21:19:48, written in full every 5 min)
+System.IO.IOException: The handle is invalid.
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285
+21:40:48.970 (the IOException in ConsoleInput.get_valid above repeated 180 times in 60 s; last at frame 302,124)
+21:41:26.622 Tracy is off: ferrite_tracy.dll isn't built: run native/build.sh (native/build.ps1 on Windows), or build native/ferrite_tracy on its own.
+21:41:27.806 ferrite-server (ship build), pid 29356: 16 Hz fixed tick, 256 fps target
+21:41:28.306 Profiler Disabled!
+21:41:28.385 Set managed directory to 'I:\SteamLibrary\steamapps\common\RustStaging\server\bin'
+21:41:28.386 Set harmony directory to 'I:/SteamLibrary/steamapps/common/RustStaging/server/data\..\HarmonyMods'
+21:41:29.187 3D Noise requires higher shader capabilities (Shader Model 3.5 / OpenGL ES 3.0), which are not available on the current platform: graphicsShaderLevel (current/required) = 30 / 35
+21:41:29.269 Bootstrap Startup
+21:41:29.541 [CrashSessionMarker]{"SessionStartUtc":"2026-12-21T20:41:29.2868885Z","Release":"main#133092-6812d5","UserId":null,"UserName":null,"Tags":{"memory":"191gb","operatingSystem":"Windows 11  (10.0.26200) 64bit","batteryStatus":"Unknown","deviceModel":"ProLiant ML350p Gen8","processorType":"Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz","graphicsDeviceName":"Null Device","graphicsMemorySize":"0gb","scene":"Bootstrap","qualitylevel":"0","realm":"SERVER","official":"false","modded":"false"},"LastServerDisconnectUtc":null}
+21:41:29.588 System
+	Name: PROLIANT
+	OS:   Windows 11  (10.0.26200) 64bit
+
+CPU
+	Model:  Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz
+	Cores:  48
+	Memory: 196573 MB
+
+GPU
+	Model:  Null Device
+	API:    NULL 1.0 [1.0]
+	Memory: 128 MB
+	SM:     30
+
+Process
+	Memory:   175 MB
+
+Mono
+	Collects: 12
+	Memory:   14 MB
+
+
+
+21:41:29.590 [Bootstrap] Loading Game Manifest
+21:41:29.783 Manifest Metadata Loaded
+	42817 pooled strings
+	17581 prefab properties
+	430 effect categories
+	2439 entity names
+
+21:41:29.783 [Bootstrap] Loading Game Manifest done in 0.19s
+21:41:29.783 [Bootstrap] DONE!
+21:41:29.788 [Bootstrap] DONE! done in 0.00s
+21:41:29.788 [Bootstrap] Running Self Check
+21:41:29.796 [Bootstrap] Running Self Check done in 0.01s
+21:41:29.796 [Bootstrap] Bootstrap Tier0
+21:41:30.630 Protocol: 2638.291.1
+Build Date: 12/21/2026 18:33:00
+Engine Version: 16547-c0d0cc729
+Changeset: 133092-6812d5
+Branch: main
+21:41:30.663 Command Line: "I:\SteamLibrary\steamapps\common\RustStaging\server\RustDedicated.exe" "-batchmode" "-nosteam" "-insecure" "+server.port" "28015" "+server.identity" "compat_local" "+server.hostname" "CompatLocal" "+server.seed" "12345" "+server.worldsize" "1000" "+server.maxplayers" "8" "+server.saveinterval" "120" "+server.level" "Procedural Map" "+minidump_path" "C:\compat-research\phase4-local-server\userdata\crashes" 
+21:41:30.670 Setup unity update hooks
+21:41:30.684 Command 'batchmode' not found
+21:41:30.684 Command 'nosteam' not found
+21:41:30.684 Command 'insecure' not found
+21:41:30.707 server.port: "28015"
+21:41:30.707 server.identity: "compat_local"
+21:41:30.707 server.hostname: "CompatLocal"
+21:41:30.707 server.seed: "12345"
+21:41:30.707 server.worldsize: "1000"
+21:41:30.707 server.maxplayers: "8"
+21:41:30.708 server.saveinterval: "120"
+21:41:30.708 server.level: "Procedural Map"
+21:41:30.708 Command 'minidump_path' not found
+21:41:30.708 [Bootstrap] Bootstrap Tier0 done in 0.91s
+21:41:30.708 [Bootstrap] Bootstrap Systems
+21:41:30.806 [Bootstrap] Bootstrap Systems done in 0.10s
+21:41:30.806 [Bootstrap] Bootstrap Config
+21:41:30.810 Command 'batchmode' not found
+21:41:30.815 Command 'nosteam' not found
+21:41:30.816 Command 'insecure' not found
+21:41:30.816 server.port: "28015"
+21:41:30.816 server.identity: "compat_local"
+21:41:30.816 server.hostname: "CompatLocal"
+21:41:30.816 server.seed: "12345"
+21:41:30.816 server.worldsize: "1000"
+21:41:30.816 server.maxplayers: "8"
+21:41:30.816 server.saveinterval: "120"
+21:41:30.816 server.level: "Procedural Map"
+21:41:30.816 Command 'minidump_path' not found
+21:41:30.846 Server Config Loaded
+21:41:30.899 Command 'batchmode' not found
+21:41:30.899 Command 'nosteam' not found
+21:41:30.899 Command 'insecure' not found
+21:41:30.899 server.port: "28015"
+21:41:30.899 server.identity: "compat_local"
+21:41:30.899 server.hostname: "CompatLocal"
+21:41:30.899 server.seed: "12345"
+21:41:30.899 server.worldsize: "1000"
+21:41:30.899 server.maxplayers: "8"
+21:41:30.899 server.saveinterval: "120"
+21:41:30.899 server.level: "Procedural Map"
+21:41:30.899 Command 'minidump_path' not found
+21:41:30.899 [Bootstrap] Bootstrap Config done in 0.09s
+21:41:30.899 [Bootstrap] Loading Items
+21:41:32.085 Loading Items Took: 1.1791004 seconds
+21:41:32.184 Building Items Took: 1.2782895 seconds / Items: 1328 / Blueprints: 674
+21:41:32.203 Skinnable Warmup
+21:41:32.851 Manifest Assets Loaded
+169 skinnable objects
+21:41:32.851 Initializing Nexus
+21:41:32.858 Nexus endpoint and/or secret key is not set, not starting nexus connection
+21:41:32.867 Loading Scene
+21:41:33.067 [CrashSessionMarker]{"SessionStartUtc":"2026-12-21T20:41:29.2868885Z","Release":"main#133092-6812d5","UserId":null,"UserName":null,"Tags":{"memory":"191gb","operatingSystem":"Windows 11  (10.0.26200) 64bit","batteryStatus":"Unknown","deviceModel":"ProLiant ML350p Gen8","processorType":"Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz","graphicsDeviceName":"Null Device","graphicsMemorySize":"0gb","scene":"EmptyLastScene","qualitylevel":"0","realm":"SERVER","official":"false","modded":"false"},"LastServerDisconnectUtc":null}
+21:41:33.718 [CrashSessionMarker]{"SessionStartUtc":"2026-12-21T20:41:29.2868885Z","Release":"main#133092-6812d5","UserId":null,"UserName":null,"Tags":{"memory":"191gb","operatingSystem":"Windows 11  (10.0.26200) 64bit","batteryStatus":"Unknown","deviceModel":"ProLiant ML350p Gen8","processorType":"Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz","graphicsDeviceName":"Null Device","graphicsMemorySize":"0gb","scene":"Procedural Map","qualitylevel":"0","realm":"SERVER","official":"false","modded":"false"},"LastServerDisconnectUtc":null}
+21:41:33.861 Asset Warmup (1/9306)
+21:41:35.866 Asset Warmup (350/9306)
+21:41:37.878 Asset Warmup (4517/9306)
+21:41:39.885 Asset Warmup (7262/9306)
+21:41:40.852 Asset Warmup (9306/9306)
+21:41:40.893 [7.2s] asset_warmup
+21:41:40.897 
+*******************************************************
+**                                                   **
+** RCON password length is very insecure.            **
+** Support for passwords less than 8 characters may  **
+** be removed in the future.                         **
+**                                                   **
+*******************************************************
+
+21:41:40.901 
+*******************************************************
+**                                                   **
+** RCON password is very insecure, RCON is disabled. **
+**                                                   **
+*******************************************************
+
+21:41:40.905 Generating procedural map of size 1000 with seed 12345
+21:41:42.279 [1.1s] Spawning World
+21:41:42.656 [0.4s] Processing World
+21:41:42.667 Loaded ocean patrol path from cache with node count: 88
+21:41:43.116 [0.4s] Finalizing World
+21:41:43.730 Destroying 399 old entities
+21:41:43.733 	done.
+21:41:44.093 Spawning 32 entities from map
+21:41:44.121 	done.
+21:41:44.121 Spawning 1007 entities from save
+21:41:44.739 	done.
+21:41:44.739 Postprocessing 32 entities from map
+21:41:44.741 	done.
+21:41:44.741 Postprocessing 32 entities from save
+21:41:44.794 Starting to load entities into GlobalNetworkHandler...
+21:41:44.796 Took 1ms to load entities into GlobalNetworkHandler
+21:41:44.801 	done.
+21:41:44.802 [RustNav] Loading navmesh from path: server/compat_local/proceduralmap.1000.12345.291.navmesh (synchronous: False)...
+21:41:45.136 [RustNav] Navmesh 'unnamed' is now fully built in 17.25 seconds (8836 tiles).
+21:41:45.178 [RustNav] Successfully loaded navmesh with 1721 tiles in 374.1623 ms
+21:41:45.270 Enforcing SpawnPopulation Limits
+21:41:45.345 	done.
+21:41:45.596 Initializing 1050 entity links
+21:41:45.603 	done, restored 3 from save.
+21:41:45.704 Initializing 89 stability supports
+21:41:45.705 	done.
+21:41:45.912 Initializing 1007 entity save caches
+21:41:46.020 	done.
+21:41:46.121 Gamemode Convar :
+21:41:46.121 No Gamemode.
+21:41:46.494 Loaded 51597 occlusion sub-chunks from file - took 0.0259709 seconds
+21:41:47.866 [Rust.MapCache] Map uploaded to backend: https://files.facepunch.com/rust/maps/64b39965184d82d8958ef08932c5f00f3bb8456e71f5494902886df134e1d6b7/proceduralmap.1000.1797884233850.291_64b39965184d82d8958ef08932c5f00f.map
+21:41:47.868 SteamServer Initialized
+21:41:48.224 Server startup complete
+21:41:48.295 [Bootstrap] completed in 19.03s
+21:41:48.452 The handle is invalid.
+System.IO.IOException: The handle is invalid.
+   at System.ConsolePal.GetBufferInfo(Boolean throwOnNoConsole, Boolean& succeeded)
+   at System.ConsolePal.GetBufferInfo()
+   at System.ConsolePal.get_BufferWidth()
+   at System.Console.get_BufferWidth()
+   at Terminal.ConsoleWindow.GetSize(Int32& columns, Int32& rows) in Assets/Scripts/Engine/Windows/ConsoleWindow.cs:line 302
+   at Terminal.ConsoleInput.get_lineWidth() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 32
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285
+21:41:48.650 [Rust.MapCache-Images] Image uploaded to backend: https://files.facepunch.com/rust/map-images/4ad7fe984ab806b8e12513afd10cf91605ea0be5257ef291a56e35f3e459173e/proceduralmap.1000.1797884233850.291_4ad7fe984ab806b8e12513afd10cf916.jpg
+21:41:49.525 (the IOException in ConsolePal.GetBufferInfo above repeated 2 times in 1.0 s; last at frame 722)
+21:41:49.522 assets/rust.ai/agents/npcplayer/humannpc/tunneldweller/npc_tunneldweller.prefab failed to load AI design!
+BaseAIBrain.LoadAIDesign(AIDesign design, BasePlayer player, Int32 index) in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 295
+BaseAIBrain.InitializeAI() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 572
+ScientistBrain.InitializeAI() in Assets/Rust.Ai/Agents/NPCPlayer/HumanNPC/ScientistBrain.cs:line 35
+BaseAIBrain.Start() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 524
+Ferrite.Generated.Lifecycle.S_ScientistBrain.Invoke(MonoBehaviour target, ScriptMessage message) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ScientistBrain.g.cs:line 24
+Ferrite.Lifecycle.ScriptRunner.StartNow(MonoBehaviour m) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 420
+Ferrite.Lifecycle.ScriptRunner.DrainStarts() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 358
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.LateUpdate() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 196
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1051
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 505
+Ferrite.Host.EngineHost.RunFrame() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 391
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:41:49.544 (the error "assets/rust.ai/agents/npcplayer/humannpc/tunneldweller/npc_tunneldweller.prefab …" above repeated 10 times in 0.0 s; last at frame 794)
+21:41:49.544 (the IOException in ConsolePal.GetBufferInfo above repeated once in 0.0 s; last at frame 795)
+21:41:49.544 [RustNav] Navmesh 'assets/bundled/prefabs/autospawn/monument/underwater_lab/underwater_lab_a.prefab' is now fully built in 6.25 seconds (40 tiles).
+21:41:50.170 (the IOException in ConsolePal.GetBufferInfo above repeated once in 0.6 s; last at frame 873)
+21:41:50.170 [RustNav] Navmesh 'assets/bundled/prefabs/autospawn/monument/offshore/oilrig_1.prefab' is now fully built in 6.90 seconds (324 tiles).
+21:41:50.260 (the IOException in ConsolePal.GetBufferInfo above repeated once in 0.1 s; last at frame 953)
+21:41:50.260 [RustNav] Navmesh 'assets/prefabs/missions/portal/xmasgingerbreaddungeon.prefab' is now fully built in 5.47 seconds (100 tiles).
+21:41:50.283 [RustNav] Navmesh 'assets/prefabs/missions/portal/xmasgingerbreaddungeon.prefab' is now fully built in 5.49 seconds (100 tiles).
+21:41:50.287 [RustNav] Navmesh 'assets/bundled/prefabs/autospawn/monument/offshore/oilrig_2.prefab' is now fully built in 7.00 seconds (289 tiles).
+21:41:51.541 (the IOException in ConsolePal.GetBufferInfo above repeated 3 times in 1.3 s; last at frame 1,193)
+21:41:51.541 The handle is invalid.
+System.IO.IOException: The handle is invalid.
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285
+21:41:54.437 (the IOException in ConsoleInput.get_valid above repeated 8 times in 2.9 s; last at frame 1,875)
+21:41:54.437 assets/rust.ai/agents/npcplayer/humannpc/scientist/scientistnpc_rhib.prefab failed to load AI design!
+BaseAIBrain.LoadAIDesign(AIDesign design, BasePlayer player, Int32 index) in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 295
+BaseAIBrain.InitializeAI() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 572
+ScientistBrain.InitializeAI() in Assets/Rust.Ai/Agents/NPCPlayer/HumanNPC/ScientistBrain.cs:line 35
+BaseAIBrain.Start() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 524
+Ferrite.Generated.Lifecycle.S_ScientistBrain.Invoke(MonoBehaviour target, ScriptMessage message) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ScientistBrain.g.cs:line 24
+Ferrite.Lifecycle.ScriptRunner.StartNow(MonoBehaviour m) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 420
+Ferrite.Lifecycle.ScriptRunner.DrainStarts() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 358
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.LateUpdate() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 196
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1051
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 505
+Ferrite.Host.EngineHost.RunFrame() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 391
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:41:54.439 (the error "assets/rust.ai/agents/npcplayer/humannpc/scientist/scientistnpc_rhib.prefab fail…" above repeated 4 times in 0.0 s; last at frame 1,926)
+21:41:54.439 assets/rust.ai/agents/npcplayer/humannpc/scientist/scientistnpc_ptboat.prefab failed to load AI design!
+BaseAIBrain.LoadAIDesign(AIDesign design, BasePlayer player, Int32 index) in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 295
+BaseAIBrain.InitializeAI() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 572
+ScientistBrain.InitializeAI() in Assets/Rust.Ai/Agents/NPCPlayer/HumanNPC/ScientistBrain.cs:line 35
+BaseAIBrain.Start() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 524
+Ferrite.Generated.Lifecycle.S_ScientistBrain.Invoke(MonoBehaviour target, ScriptMessage message) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ScientistBrain.g.cs:line 24
+Ferrite.Lifecycle.ScriptRunner.StartNow(MonoBehaviour m) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 420
+Ferrite.Lifecycle.ScriptRunner.DrainStarts() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 358
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.LateUpdate() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 196
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1051
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 505
+Ferrite.Host.EngineHost.RunFrame() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 391
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:41:58.416 (the error "assets/rust.ai/agents/npcplayer/humannpc/scientist/scientistnpc_ptboat.prefab fa…" above repeated 5 times in 4.0 s; last at frame 1,926)
+21:41:58.417 (the error "assets/rust.ai/agents/npcplayer/humannpc/scientist/scientistnpc_rhib.prefab fail…" above repeated 6 times in 4.0 s; last at frame 1,926)
+21:41:58.417 (the IOException in ConsoleInput.get_valid above repeated 12 times in 4.0 s; last at frame 2,829)
+21:41:58.416 Checking for new Steam Item Definitions..
+21:41:58.418 Object reference not set to an instance of an object.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at Steamworks.SteamInventory.GetDefinitions()
+   at Steamworks.SteamInventory.LoadDefinitions()
+   at Steamworks.SteamInventory.LoadItemDefinitions()
+   at Rust.Platform.Steam.SteamPlatform.RefreshItemDefinitions() in Assets/Plugins/Rust.Platform.Steam/SteamPlatform.Inventory.cs:line 17
+   at ServerMgr.UpdateItemDefinitions() in Assets/Scripts/Server/ServerMgr.cs:line 384
+   at Ferrite.Generated.Lifecycle.S_ServerMgr.SendCore(ScriptType self, MonoBehaviour target, String name, Object value, Boolean& called)
+   at Ferrite.Lifecycle.Invokes.Fire(InvokeRecord record, Int32 version, Double due) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\Invokes.cs:line 47
+21:41:59.430 (the IOException in ConsoleInput.get_valid above repeated 3 times in 1.0 s; last at frame 3,065)
+21:41:59.430 assets/prefabs/npc/gingerbread/gingerbread_dungeon.prefab failed to load AI design!
+BaseAIBrain.LoadAIDesign(AIDesign design, BasePlayer player, Int32 index) in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 295
+BaseAIBrain.InitializeAI() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 572
+ScientistBrain.InitializeAI() in Assets/Rust.Ai/Agents/NPCPlayer/HumanNPC/ScientistBrain.cs:line 35
+BaseAIBrain.Start() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 524
+Ferrite.Generated.Lifecycle.S_ScientistBrain.Invoke(MonoBehaviour target, ScriptMessage message) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ScientistBrain.g.cs:line 24
+Ferrite.Lifecycle.ScriptRunner.StartNow(MonoBehaviour m) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 420
+Ferrite.Lifecycle.ScriptRunner.DrainStarts() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 358
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.LateUpdate() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 196
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1051
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 505
+Ferrite.Host.EngineHost.RunFrame() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 391
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:41:59.430 assets/rust.ai/agents/npcplayer/humannpc/underwaterdweller/npc_underwaterdweller.prefab failed to load AI design!
+BaseAIBrain.LoadAIDesign(AIDesign design, BasePlayer player, Int32 index) in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 295
+BaseAIBrain.InitializeAI() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 572
+ScientistBrain.InitializeAI() in Assets/Rust.Ai/Agents/NPCPlayer/HumanNPC/ScientistBrain.cs:line 35
+BaseAIBrain.Start() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 524
+Ferrite.Generated.Lifecycle.S_ScientistBrain.Invoke(MonoBehaviour target, ScriptMessage message) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ScientistBrain.g.cs:line 24
+Ferrite.Lifecycle.ScriptRunner.StartNow(MonoBehaviour m) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 420
+Ferrite.Lifecycle.ScriptRunner.DrainStarts() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 358
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.LateUpdate() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 196
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1051
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 505
+Ferrite.Host.EngineHost.RunFrame() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 391
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:41:59.431 assets/prefabs/npc/gingerbread/gingerbread_meleedungeon.prefab failed to load AI design!
+BaseAIBrain.LoadAIDesign(AIDesign design, BasePlayer player, Int32 index) in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 295
+BaseAIBrain.InitializeAI() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 572
+ScientistBrain.InitializeAI() in Assets/Rust.Ai/Agents/NPCPlayer/HumanNPC/ScientistBrain.cs:line 35
+BaseAIBrain.Start() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 524
+Ferrite.Generated.Lifecycle.S_ScientistBrain.Invoke(MonoBehaviour target, ScriptMessage message) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ScientistBrain.g.cs:line 24
+Ferrite.Lifecycle.ScriptRunner.StartNow(MonoBehaviour m) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 420
+Ferrite.Lifecycle.ScriptRunner.DrainStarts() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 358
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.LateUpdate() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 196
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1051
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 505
+Ferrite.Host.EngineHost.RunFrame() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 391
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:42:49.744 (the error "assets/rust.ai/agents/npcplayer/humannpc/underwaterdweller/npc_underwaterdweller…" above repeated 4 times in 50 s; last at frame 3,115)
+21:42:49.744 (the error "assets/prefabs/npc/gingerbread/gingerbread_meleedungeon.prefab failed to load AI…" above repeated 8 times in 50 s; last at frame 3,115)
+21:42:49.744 (the error "assets/prefabs/npc/gingerbread/gingerbread_dungeon.prefab failed to load AI desi…" above repeated 4 times in 50 s; last at frame 3,115)
+21:42:49.744 (the IOException in ConsoleInput.get_valid above repeated 151 times in 50 s; last at frame 14,980)
+21:42:49.744 assets/rust.ai/agents/npcplayer/humannpc/scientist/scientistnpc_junkpile_pistol.prefab failed to load AI design!
+BaseAIBrain.LoadAIDesign(AIDesign design, BasePlayer player, Int32 index) in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 295
+BaseAIBrain.InitializeAI() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 572
+ScientistBrain.InitializeAI() in Assets/Rust.Ai/Agents/NPCPlayer/HumanNPC/ScientistBrain.cs:line 35
+BaseAIBrain.Start() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 524
+Ferrite.Generated.Lifecycle.S_ScientistBrain.Invoke(MonoBehaviour target, ScriptMessage message) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ScientistBrain.g.cs:line 24
+Ferrite.Lifecycle.ScriptRunner.StartNow(MonoBehaviour m) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 420
+Ferrite.Lifecycle.ScriptRunner.DrainStarts() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 358
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.LateUpdate() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 196
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1051
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 505
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:43:27.208 (the IOException in ConsoleInput.get_valid above repeated 112 times in 37 s; last at frame 23,933)
+21:43:27.208 Player1 with steamid 76561190000000001 joined from ip 127.0.0.1:51373 with platform editor
+21:43:27.209 	NetworkId 76561190000000001 is 7582 (Player1)
+21:43:27.281 PlayerState was from old protocol or different seed, or not from a loaded save. Clearing player state
+21:43:27.298 Player1[76561190000000001] has spawned
+21:43:28.025 (the IOException in ConsoleInput.get_valid above repeated 2 times in 0.8 s; last at frame 24,041)
+21:43:28.025 Saved 1,047 ents, cache(0.01), write(0.01), disk(0.01), navmesh(0.00).
+21:43:28.027 Saving complete
+21:43:44.064 (the IOException in ConsoleInput.get_valid above repeated 48 times in 16 s; last at frame 27,687)
+21:43:44.064 Player1[76561190000000001] was killed by bear (Bear) at (-154.39, 1.08, 152.66)
+21:44:05.733 Player1[76561190000000001] has spawned
+21:44:44.813 (the IOException in ConsoleInput.get_valid above repeated 182 times in 61 s; last at frame 42,184)
+21:45:28.874 (the IOException in ConsoleInput.get_valid above repeated 132 times in 44 s; last at frame 52,718)
+21:45:28.874 Saved 1,052 ents, cache(0.00), write(0.00), disk(0.02), navmesh(0.00).
+21:45:28.875 Saving complete
+21:46:29.813 (the IOException in ConsoleInput.get_valid above repeated 183 times in 61 s; last at frame 67,350)
+21:46:32.519 (the IOException in ConsoleInput.get_valid above repeated 8 times in 2.7 s; last at frame 67,990)
+21:46:32.519 Player1[76561190000000001] was killed by bear (Bear) at (-153.39, 24.62, 86.68)
+21:46:48.281 (the IOException in ConsoleInput.get_valid above repeated 47 times in 16 s; last at frame 71,750)
+21:46:48.281 Failed to determine public IP address for Rust+ while setting up registration. Disabling Rust+ features because we wouldn't know what IP to tell Rust+ to connect to.
+CompanionServer.Server.PostInitializeServer() in Assets/Scripts/Server/CompanionServer/Server.cs:line 189
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.ExecutionContextCallback(Object s)
+System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.MoveNext(Thread threadPoolThread, Flags flags)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.MoveNext(Thread threadPoolThread)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.MoveNext()
+System.Threading.Tasks.AwaitTaskContinuation.<>c.<.cctor>b__17_0(Object state)
+System.Threading.Tasks.AwaitTaskContinuation.RunCallback(ContextCallback callback, Object state, Task& currentTask)
+System.Threading.Tasks.Task.RunContinuations(Object continuationObject)
+System.Threading.Tasks.Task`1.TrySetResult(TResult result)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetExistingTaskResult(Task`1 task, TResult result)
+System.Runtime.CompilerServices.AsyncValueTaskMethodBuilder`1.SetResult(TResult result)
+ConVar.App.GetPublicIPAsync(CancellationToken cancellationToken) in Assets/Scripts/ConsoleCommands/app.cs:line 225
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.ExecutionContextCallback(Object s)
+System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.MoveNext(Thread threadPoolThread, Flags flags)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.MoveNext(Thread threadPoolThread)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.AsyncStateMachineBox`1.MoveNext()
+Ferrite.Host.MainThread.Run(List`1 running, Int64& ticks) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\MainThread.cs:line 227
+Ferrite.Host.MainThread.RunTasks() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\MainThread.cs:line 165
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.Update() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 186
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1048
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 488
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+21:46:51.774 The handle is invalid. (still repeating: 899 times since 21:41:51, written in full every 5 min)
+System.IO.IOException: The handle is invalid.
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285
+21:47:29.371 (the IOException in ConsoleInput.get_valid above repeated 112 times in 38 s; last at frame 81,565)
+21:47:29.371 Saved 1,053 ents, cache(0.00), write(0.00), disk(0.02), navmesh(0.00).
+21:47:29.371 Saving complete
+21:47:50.168 (the IOException in ConsoleInput.get_valid above repeated 63 times in 21 s; last at frame 86,600)
+21:47:50.168 Player1[76561190000000001] has spawned
+21:48:50.813 (the IOException in ConsoleInput.get_valid above repeated 182 times in 61 s; last at frame 101,134)
+21:49:29.807 (the IOException in ConsoleInput.get_valid above repeated 116 times in 39 s; last at frame 110,407)
+21:49:29.807 Saved 1,058 ents, cache(0.00), write(0.00), disk(0.01), navmesh(0.00).
+21:49:29.808 Saving complete
+21:49:49.909 (the IOException in ConsoleInput.get_valid above repeated 61 times in 20 s; last at frame 115,284)
+21:49:49.909 Player1[76561190000000001] was killed by bear (Bear) at (-134.43, 19.15, 115.29)
+21:50:25.667 (the IOException in ConsoleInput.get_valid above repeated 107 times in 36 s; last at frame 123,818)
+21:50:25.667 Player1[76561190000000001] has spawned
+21:51:25.813 (the IOException in ConsoleInput.get_valid above repeated 180 times in 60 s; last at frame 138,184)
+21:51:30.291 (the IOException in ConsoleInput.get_valid above repeated 14 times in 4.5 s; last at frame 139,304)
+21:51:30.291 Saved 1,069 ents, cache(0.00), write(0.00), disk(0.01), navmesh(0.00).
+21:51:30.292 Saving complete
+21:51:51.842 The handle is invalid. (still repeating: 1,799 times since 21:41:51, written in full every 5 min)
+System.IO.IOException: The handle is invalid.
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285
+21:52:52.814 (the IOException in ConsoleInput.get_valid above repeated 182 times in 61 s; last at frame 159,034)
+21:52:56.822 (the IOException in ConsoleInput.get_valid above repeated 12 times in 4.0 s; last at frame 159,986)
+21:52:56.821 Object reference not set to an instance of an object.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at Steamworks.SteamInventory.DeserializeAsync(Byte[] data, Int32 dataLength)
+   at Rust.Platform.Steam.SteamPlatform.DeserializeInventory(Byte[] data) in Assets/Plugins/Rust.Platform.Steam/SteamPlatform.Inventory.cs:line 205
+   at SteamInventory.UpdateSteamInventory(RPCMessage msg) in Assets/Scripts/Entity/Player/Components/SteamInventory.cs:line 126
+21:53:30.743 (the IOException in ConsoleInput.get_valid above repeated 102 times in 34 s; last at frame 168,146)
+21:53:30.743 Saved 1,070 ents, cache(0.00), write(0.00), disk(0.01), navmesh(0.00).
+21:53:30.744 Saving complete
+21:54:30.813 (the IOException in ConsoleInput.get_valid above repeated 180 times in 60 s; last at frame 182,519)
+21:55:30.812 (the IOException in ConsoleInput.get_valid above repeated 180 times in 60 s; last at frame 196,893)
+21:55:31.386 (the IOException in ConsoleInput.get_valid above repeated once in 0.6 s; last at frame 196,973)
+21:55:31.386 Saved 1,062 ents, cache(0.00), write(0.00), disk(0.18), navmesh(0.00).
+21:55:31.388 (the IOException in ConsoleInput.get_valid above repeated once in 0.0 s; last at frame 197,048)
+21:55:31.388 Saving complete
+21:56:31.813 (the IOException in ConsoleInput.get_valid above repeated 181 times in 60 s; last at frame 211,511)
+21:56:52.090 The handle is invalid. (still repeating: 2,699 times since 21:41:51, written in full every 5 min)
+System.IO.IOException: The handle is invalid.
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285
+21:57:31.860 (the IOException in ConsoleInput.get_valid above repeated 119 times in 40 s; last at frame 225,885)
+21:57:31.860 Saved 1,056 ents, cache(0.00), write(0.00), disk(0.01), navmesh(0.00).
+21:57:31.861 Saving complete
+21:58:32.812 (the IOException in ConsoleInput.get_valid above repeated 183 times in 61 s; last at frame 240,498)
+21:59:32.300 (the IOException in ConsoleInput.get_valid above repeated 178 times in 59 s; last at frame 254,711)
+21:59:32.300 Saved 1,061 ents, cache(0.00), write(0.00), disk(0.02), navmesh(0.00).
+21:59:32.300 Saving complete
+22:00:32.813 (the IOException in ConsoleInput.get_valid above repeated 181 times in 61 s; last at frame 269,156)
+22:00:57.059 (the IOException in ConsoleInput.get_valid above repeated 73 times in 24 s; last at frame 274,996)
+22:00:57.059 Player1[76561190000000001] was killed by bear (Bear) at (25.38, 26.69, 6.50)
+22:01:02.794 (the IOException in ConsoleInput.get_valid above repeated 17 times in 5.7 s; last at frame 276,327)
+22:01:02.794 Player1[76561190000000001] has spawned
+22:01:32.860 (the IOException in ConsoleInput.get_valid above repeated 91 times in 30 s; last at frame 283,606)
+22:01:32.860 Saved 1,067 ents, cache(0.00), write(0.02), disk(0.02), navmesh(0.00).
+22:01:32.861 Saving complete
+22:01:52.139 The handle is invalid. (still repeating: 3,599 times since 21:41:51, written in full every 5 min)
+System.IO.IOException: The handle is invalid.
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285
+22:02:52.813 (the IOException in ConsoleInput.get_valid above repeated 182 times in 61 s; last at frame 302,771)
+22:03:33.456 (the IOException in ConsoleInput.get_valid above repeated 121 times in 41 s; last at frame 312,425)
+22:03:33.456 Saved 1,068 ents, cache(0.01), write(0.00), disk(0.04), navmesh(0.00).
+22:03:33.457 Saving complete
+22:03:57.046 (the IOException in ConsoleInput.get_valid above repeated 71 times in 24 s; last at frame 318,095)
+22:03:57.046 Player1[76561190000000001] has spawned
+22:04:57.813 (the IOException in ConsoleInput.get_valid above repeated 182 times in 61 s; last at frame 332,650)
+22:05:01.234 (the IOException in ConsoleInput.get_valid above repeated 11 times in 3.4 s; last at frame 333,530)
+22:05:01.234 Player1[76561190000000001] has spawned
+22:05:16.314 (the IOException in ConsoleInput.get_valid above repeated 45 times in 15 s; last at frame 337,102)
+22:05:16.314 Scientist[52] was killed by Player1[76561190000000001] at (130.81, 5.29, 4.32)
+22:05:33.906 (the IOException in ConsoleInput.get_valid above repeated 53 times in 18 s; last at frame 341,340)
+22:05:33.906 Saved 1,070 ents, cache(0.00), write(0.00), disk(0.02), navmesh(0.00).
+22:05:33.906 Saving complete
+22:06:12.635 (the IOException in ConsoleInput.get_valid above repeated 116 times in 39 s; last at frame 350,580)
+22:06:12.635 Player1[76561190000000001] was killed by sentry.bandit.static (entity) at (40.03, 2.52, -161.86)
+22:06:52.211 The handle is invalid. (still repeating: 4,499 times since 21:41:51, written in full every 5 min)
+System.IO.IOException: The handle is invalid.
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285
+22:07:34.414 (the IOException in ConsoleInput.get_valid above repeated 126 times in 42 s; last at frame 370,155)
+22:07:34.414 Saved 1,069 ents, cache(0.00), write(0.00), disk(0.01), navmesh(0.00).
+22:07:34.415 Saving complete
+22:07:36.421 (the IOException in ConsoleInput.get_valid above repeated 6 times in 2.0 s; last at frame 370,632)
+22:07:36.421 Player1[76561190000000001] has spawned
+22:08:16.989 (the IOException in ConsoleInput.get_valid above repeated 122 times in 41 s; last at frame 380,384)
+22:08:16.989 Player1[76561190000000001] was killed by bear (Bear) at (-143.31, 20.63, 118.98)
+22:08:30.980 Player1[76561190000000001] has spawned
+22:09:17.813 (the IOException in ConsoleInput.get_valid above repeated 182 times in 61 s; last at frame 394,918)
+22:09:34.933 (the IOException in ConsoleInput.get_valid above repeated 51 times in 17 s; last at frame 398,998)
+22:09:34.933 Saved 1,081 ents, cache(0.00), write(0.00), disk(0.07), navmesh(0.00).
+22:09:34.934 (the IOException in ConsoleInput.get_valid above repeated once in 0.0 s; last at frame 399,064)
+22:09:34.934 Saving complete
+22:10:12.583 (the IOException in ConsoleInput.get_valid above repeated 112 times in 38 s; last at frame 407,999)
+22:10:12.583 Player1[76561190000000001] was killed by bear (Bear) at (-140.91, 20.75, 115.59)
+22:10:19.170 (the IOException in ConsoleInput.get_valid above repeated 20 times in 6.6 s; last at frame 409,599)
+22:10:19.170 Player1[76561190000000001] has spawned
+22:11:19.813 (the IOException in ConsoleInput.get_valid above repeated 182 times in 61 s; last at frame 424,123)
+22:11:35.389 (the IOException in ConsoleInput.get_valid above repeated 47 times in 16 s; last at frame 427,883)
+22:11:35.389 Saved 1,086 ents, cache(0.00), write(0.00), disk(0.01), navmesh(0.00).
+22:11:35.389 Saving complete
+22:11:49.138 (the IOException in ConsoleInput.get_valid above repeated 41 times in 14 s; last at frame 431,163)
+22:11:49.138 assets/rust.ai/agents/npcplayer/humannpc/underwaterdweller/npc_underwaterdweller.prefab failed to load AI design!
+BaseAIBrain.LoadAIDesign(AIDesign design, BasePlayer player, Int32 index) in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 295
+BaseAIBrain.InitializeAI() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 572
+ScientistBrain.InitializeAI() in Assets/Rust.Ai/Agents/NPCPlayer/HumanNPC/ScientistBrain.cs:line 35
+BaseAIBrain.Start() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 524
+Ferrite.Generated.Lifecycle.S_ScientistBrain.Invoke(MonoBehaviour target, ScriptMessage message) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ScientistBrain.g.cs:line 24
+Ferrite.Lifecycle.ScriptRunner.StartNow(MonoBehaviour m) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 420
+Ferrite.Lifecycle.ScriptRunner.DrainStarts() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 358
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.LateUpdate() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 196
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1051
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 505
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+22:11:52.261 (the error "assets/rust.ai/agents/npcplayer/humannpc/underwaterdweller/npc_underwaterdweller…" above repeated 2 times in 3.1 s; last at frame 431,738)
+22:11:52.261 The handle is invalid. (still repeating: 5,399 times since 21:41:51, written in full every 5 min)
+System.IO.IOException: The handle is invalid.
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285
+22:11:52.863 (the IOException in ConsoleInput.get_valid above repeated once in 0.6 s; last at frame 432,043)
+22:11:52.863 assets/rust.ai/agents/npcplayer/humannpc/tunneldweller/npc_tunneldweller.prefab failed to load AI design!
+BaseAIBrain.LoadAIDesign(AIDesign design, BasePlayer player, Int32 index) in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 295
+BaseAIBrain.InitializeAI() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 572
+ScientistBrain.InitializeAI() in Assets/Rust.Ai/Agents/NPCPlayer/HumanNPC/ScientistBrain.cs:line 35
+BaseAIBrain.Start() in Assets/Scripts/Entity/AIBrain/BaseAIBrain.cs:line 524
+Ferrite.Generated.Lifecycle.S_ScientistBrain.Invoke(MonoBehaviour target, ScriptMessage message) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ScientistBrain.g.cs:line 24
+Ferrite.Lifecycle.ScriptRunner.StartNow(MonoBehaviour m) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 420
+Ferrite.Lifecycle.ScriptRunner.DrainStarts() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 358
+Ferrite.Lifecycle.ObjectModel.Ferrite.Host.IHostSystem.LateUpdate() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ObjectModel.cs:line 196
+Ferrite.Host.EngineHost.Call(IHostSystem system, HostPhase phase) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 1051
+Ferrite.Host.EngineHost.RunFramePhases() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 505
+Ferrite.Host.EngineHost.Run() in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Host\EngineHost.cs:line 579
+Ferrite.Server.Program.Main(String[] args) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Server\Program.cs:line 622
+22:12:52.813 (the error "assets/rust.ai/agents/npcplayer/humannpc/underwaterdweller/npc_underwaterdweller…" above repeated once in 61 s; last at frame 432,727)
+22:12:53.814 (the error "assets/rust.ai/agents/npcplayer/humannpc/tunneldweller/npc_tunneldweller.prefab …" above repeated 4 times in 61 s; last at frame 432,106)
+22:12:53.814 (the IOException in ConsoleInput.get_valid above repeated 183 times in 61 s; last at frame 446,670)
+22:13:35.847 (the IOException in ConsoleInput.get_valid above repeated 126 times in 42 s; last at frame 456,716)
+22:13:35.847 Saved 1,094 ents, cache(0.00), write(0.00), disk(0.01), navmesh(0.00).
+22:13:35.847 Saving complete
+22:14:36.814 (the IOException in ConsoleInput.get_valid above repeated 183 times in 61 s; last at frame 471,320)
+22:15:36.287 (the IOException in ConsoleInput.get_valid above repeated 178 times in 59 s; last at frame 485,529)
+22:15:36.287 Saved 1,094 ents, cache(0.00), write(0.00), disk(0.01), navmesh(0.00).
+22:15:36.288 Saving complete
+22:16:36.813 (the IOException in ConsoleInput.get_valid above repeated 182 times in 61 s; last at frame 500,081)
+22:16:52.376 The handle is invalid. (still repeating: 6,299 times since 21:41:51, written in full every 5 min)
+System.IO.IOException: The handle is invalid.
+   at Terminal.ConsoleInput.get_valid() in Assets/Scripts/Engine/Windows/ConsoleInput.cs:line 24
+   at ServerConsole.UpdateStatus() in Assets/Scripts/Debugging/ServerConsole.cs:line 293
+   at Ferrite.Generated.Lifecycle.S_ServerConsole.Update(ScriptList list, Int32& index, Int32 count) in Ferrite.Lifecycle.Generator\Ferrite.Lifecycle.Generator.LifecycleGenerator\S_ServerConsole.g.cs:line 32
+   at Ferrite.Lifecycle.ScriptRunner.RunList(ScriptList list) in D:\actions-runner-1\_work\Ferrite\Ferrite\engine\Ferrite.Engine\Lifecycle\ScriptRunner.cs:line 285

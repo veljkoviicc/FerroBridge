@@ -1,0 +1,128 @@
+ferrite-server [options]            Run a headless Ferrite server host until it's stopped
+RustDedicated [options]             The same, as Ferrite's server depot names it (docs/server/depot.md)
+
+  --name <name>                     A label for this instance (ferrite-cli --list shows it)
+  --fps <n>                         Frames per second to aim for; 0 runs frames back to back (default 256)
+  --tick <hz>                       Fixed steps per second (default 16, Rust's server tick)
+  --max-steps <n>                   Most fixed steps one frame runs; sets Time.maximumDeltaTime (default 2)
+  --frames <n>                      Stop after this many frames
+  --log <path>                      Write the whole console, standard error too, to this file instead, each line
+                                    with its time; the log stays there when game code repoints Console.Out, as
+                                    Rust's console does. The file is added to, never rotated
+  --log-format <plain|full>         plain (the default): the console writes the message alone, as Unity's does,
+                                    and log files the local time and the message; full writes the time, category
+                                    and level everywhere, 13:45:02.317 [debug] Warning: text, for tools that read
+                                    them back (FERRITE_LOG_FORMAT=full does the same as full)
+  --log-level <trace|info|warning|error>
+                                    The lowest level the console and the log file write: info (the default)
+                                    leaves out the detail of the server's own start-up and workings, which
+                                    trace adds (FERRITE_LOG_LEVEL does the same)
+  --log-repeats <all|collapse>      all writes every log line to the log file and console; collapse (the default)
+                                    counts a line repeated within a minute and writes a summary instead, and
+                                    writes a line that keeps repeating in full every 5 minutes. Listeners such as
+                                    Application.logMessageReceived and ferrite-cli's log get every line either way
+                                    (FERRITE_LOG_REPEATS=all does the same as all)
+  --exit-on-stdin-eof               Stop when standard input closes (ferrite-cli --launch --owned uses it)
+  --stop-time-limit <s>             How long a graceful stop (SIGTERM, Ctrl+C) may take before it's forced, with
+                                    exit code 124 (default 60; 0 for no limit)
+  --plugins <dir>                   Search this folder for native plugins by their Unity names ("RakNet" is
+                                    RakNet.dll, libRakNet.so or RakNet.bundle); repeatable, searched in order
+  --no-dev-tools                    Don't start the development tools, the local pipe ferrite-cli attaches to
+                                    (every build; a ship build's have the C# runner but no hot reload)
+  --no-online-backends              Don't let Steam's and Epic's libraries load, so the game can't reach their
+                                    backends (Steam logon, the master server, EAC): for tests that must stay
+                                    offline. By default they load, as on Unity's server (docs/server/services.md)
+  --game <dir>                      Development builds only: load game assemblies from this folder by name;
+                                    repeatable, searched in order after the server's own folder
+  --system <type, assembly>         Development builds only: create this IHostSystem and add it to the host;
+                                    repeatable, added in order before the development tools, instead of the
+                                    systems the depot names
+  --no-game                         Don't create the systems the depot names in ferrite-depot.json ("systems": the
+                                    game's start-up, Rust's in the Steam depots): the host alone, for checks
+  --preload <dll|dir>               Run this preloader, or the preloaders in this folder, after those in the install's
+                                    preload/ folder: mod frameworks' entry points, loaded and called before any of
+                                    Rust's assemblies load, which may patch those assemblies (docs/mods/preload.md);
+                                    repeatable
+  --no-preload                      Run no preloaders, the install's preload/ included
+  --data-path <dir>                 The game's data folder, Unity's Application.dataPath (default: data, or
+                                    RustDedicated_Data, in a depot, else the server's own folder)
+  --content-folder <dir>            The development app's local server: read Rust's content from this folder (an
+                                    install, or a built Common folder standing in for one); FERRITE_CONTENT_FOLDER
+                                    names it too, as the client that starts it does
+  --user-data <dir>                 Use this folder for everything the server writes, in place of the install's
+                                    local/ (logs/, crashes/, data/ for Application.persistentDataPath, cache/ for
+                                    temporaryCachePath, prefs.json for PlayerPrefs), as test servers do
+  --crash-dir <dir>                 Where crash reports go (default: +minidump_path, else local/crashes)
+  --crash-dumps <kind>              none, mini (default), triage, heap, full or report (createdump's JSON only)
+  --crash-dumps-kept <n>            How many of the newest crash reports keep their dump; older ones lose crash.dmp
+                                    at the next start and keep the rest (default 5; 0 keeps every dump)
+  --no-crash-reports                Leave crashes to .NET's own handling
+  --crash-on-background-exceptions  For diagnosis: end the process with a crash report when an exception nothing
+                                    catches escapes a background thread, thread-pool work or a timer. By default
+                                    it's logged and the server runs on, as on Unity's
+                                    (FERRITE_CRASH_ON_BACKGROUND_EXCEPTIONS=1 does the same)
+  --crash-test <kind>               Crash on purpose in frame 3, to check reports on this machine: managed, main (on
+                                    the main thread, once the host has stopped), failfast (Environment.FailFast),
+                                    managed-fault (an access violation in managed code),
+                                    stack-overflow, job-stack-overflow (on a job worker), segv, abort, bad-instruction,
+                                    thread-segv; or, without crashing, nre (10,000 caught null references) or background
+                                    (exceptions on background threads, logged and survived)
+  --stderr <file>                   Copy standard error into this file, added to (default: beside the log file,
+                                    server-<start>.stderr.log for the default log; none without a log file). It's
+                                    made at the first byte, and a crash report keeps its end as stderr.out either way
+  --no-tracy                        Don't load the Tracy profiler (FERRITE_TRACY=0 does the same)
+  --record-physics-queries <file>   Record every physics query the game makes, with what it hit, to this file,
+                                    for comparing with Unity's server (docs/testing/physics-queries.md); off by default
+  --physics-debug                   Capture the game's physics for viewers from the start. It has no port of its own:
+                                    viewers come through the debugger's stream (remote-debugger connect), as
+                                    remotedebugger_set physics=true asks later; where no game's capture starts
+                                    that stream, it listens from the start too (development builds;
+                                    docs/engine/physics/physics-debugger.md)
+  --record-physics <file>           Record the game's physics, shapes, poses and events, to an FPDS file for
+                                    tools/physics-debugger to replay (docs/engine/physics/physics-debugger.md); off by default
+  --version                         Print the build and exit
+  --jit-settings                    Print how the JIT compiles this server (tiered compilation, QuickJit, dynamic
+                                    PGO, the call-counting delay), read back from the runtime, as JSON, and exit
+  --gc-settings                     Print the GC's settings as this server runs a game with them (the Satori GC,
+                                    the latency mode, the host's background collections, the memory guard), read
+                                    back from the runtime, as JSON, and exit
+  --globalization-settings          Print how this server runs .NET's globalization (the ICU it loads, the version
+                                    that ICU reports and where it was loaded from, a few cultures made by name, the
+                                    culture each kind of thread runs in), read back from the runtime, as JSON, and exit
+  --help                            Show this
+
+Unity's and Rust's options pass through as they did for RustDedicated: +convar value and -switch value are left to
+the game (Facepunch.CommandLine reads them), -batchmode and -nographics are accepted (the server is always
+headless), and -logfile <path> writes the log to that file, rewritten at each start and never rotated (-logfile
+alone, or -logfile -, keeps it on standard output only). Options that start with -- are Ferrite's own.
+
+Everything the server writes at run time goes in local/ at the install's top (beside bin/, cfg/ and data/), or in
+local/ beside ferrite-server outside an install, and nowhere else: without -logfile or --log an install's log is
+local/logs/server-<yyyy-MM-dd_HH-mm-ss>.log (the start in local time; -2 and up added for a start in the same
+second) as well as standard output, the oldest deleted so the last 5 remain, and what the process writes to
+standard error (the runtime's report of a fatal error, with its managed stack, among it) is copied beside it as
+server-<start>.stderr.log once there is any; crash reports go in local/crashes,
+Application.persistentDataPath is local/data, temporaryCachePath local/cache and PlayerPrefs are local/prefs.json
+(docs/server/depot.md, "The local folder"). On Windows and Linux, a command line without +minidump_path gets one
+naming the crash folder, so Rust's crash uploader reads the reports from there. Rust's own files (cfg/,
+server/<identity>/) stay relative to the working directory, as they were.
+
+Tracy, the profiler (docs/engine/host/profiling.md), waits for a viewer on 127.0.0.1, port 8086 or the next free one up to 8105
+(TRACY_PORT fixes it), and records nothing until one connects; FERRITE_TRACY_LAN=1 accepts viewers from other
+machines. Development builds open a local pipe that ferrite-cli attaches to; ship builds contain no development
+tools.
+On macOS the main thread runs at priority 46 (the user-interactive quality of service) and the job workers at a fixed
+38, as Unity's server player runs them; FERRITE_THREAD_PRIORITIES=0 leaves every thread at the default 31.
+Ctrl+C or SIGTERM stops gracefully: the game's own shutdown first (Rust's: kick everyone, save, writecfg), then
+the host after that frame. A second one, or --stop-time-limit, forces the stop: the process ends at once with exit
+code 124. On Windows Ctrl+Break and the console closing do the same, as far as Windows waits.
+The development app's local server (server/ in Rust - Development's install) reads the content its client reads, the
+server pack among it: the folder FERRITE_CONTENT_FOLDER names (the client that starts it names the one it reads, its
+own content or a folder named for its run), or --content-folder <folder>; started by hand without either it stops
+with exit code 66, saying so (docs/milestone2/local-content.md). Another server pack than the one the server was
+built with is read with a warning; one it can't read stops it with what to do and exit code 66. While it runs, its
+client tells it which folder and pack to read after an update or Steam's update (its content_install command), so
+the two swap together; a blob missing after Steam's update has it look again itself.
+Exit codes: what quit or the host asked for (0 normally), 124 for a forced stop, 64 for bad options, 73 when
+local/ (or --user-data's folder, or the log) can't be written, 66 when the local server's Rust install isn't there,
+isn't this build's or updated while it ran, 70 when a preloader can't be loaded or it or one of its patches throws.
