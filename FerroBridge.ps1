@@ -30,7 +30,7 @@ $ErrorActionPreference = 'Stop'
 
 function Say([string]$m) { Write-Host ("[{0}] {1}" -f (Get-Date).ToString('HH:mm:ss'), $m) }
 
-Say 'FerroBridge launcher - Rust New Engine (Ferrite) offline on Ivy Bridge'
+Say 'FerroBridge v1.1.0 launcher - Rust New Engine (Ferrite) offline on Ivy Bridge and other x86-64-v2 CPUs'
 Say 'EAC is never started. Offline servers only.'
 
 $client = Join-Path $GameDir 'RustClient.exe'

@@ -50,9 +50,9 @@ x86-64 microarchitecture levels: **v1** = baseline x86-64; **v2** = SSE4.2, POPC
 
 | CPU family (examples) | Level | How the client runs | Status |
 |---|---|---|---|
-| Intel Haswell (Core 4xxx, 2013) and newer: Broadwell, Skylake, Kaby/Coffee/Comet Lake, Alder/Raptor Lake, Core Ultra; Xeon E5 v3/v4, Scalable | v3 | **Native**, no SDE needed | [Expected] — not tested here (no such CPU present) |
-| Intel Sandy Bridge (Core 2xxx, 2011), Ivy Bridge (Core 3xxx, 2012), Xeon E5 v1/v2 | v2 + AVX1 | **Intel SDE** (`FerroBridge.cmd` handles it) | [Tested] on 2× Xeon E5-2697 v2 (Ivy Bridge-EP); Sandy Bridge [Expected] same path |
-| Intel Nehalem / Westmere (Core i7 9xx/8xx/6xx, Xeon 3400/5500/5600, 2008–2010) | v2, **no AVX1** | Intel SDE — AVX1 is then also emulated (slower still) | [Expected] / [Unverified] |
+| Intel Core i5 / i7 4th gen and newer — Haswell (i5-4xxx, i7-4xxx, 2013)+: Broadwell, Skylake, Kaby/Coffee/Comet Lake, Alder/Raptor Lake, Core Ultra; Xeon E5 v3/v4, Scalable | v3 | **Native**, no SDE needed | [Expected] — not tested here (no such CPU present) |
+| Intel Core i5 / i7 2nd–3rd gen — Sandy Bridge (i5-2xxx, i7-2xxx, 2011) and Ivy Bridge (i5-3xxx, i7-3xxx, 2012); Xeon E5 v1/v2 | v2 + AVX1 | **Intel SDE** (`FerroBridge.cmd` handles it) | [Tested] on 2× Xeon E5-2697 v2 (Ivy Bridge-EP, same ISA); desktop i5/i7 [Expected] — same path |
+| Intel Core i7 / i5 1st gen — Nehalem / Westmere: i7-9xx (Bloomfield), i7-8xx / i5-7xx (Lynnfield), i7-7xx/6xx/5xx (Clarksfield/Arrandale), i5-6xx (Clarkdale), 2008–2010; Xeon 3400/5500/5600 | v2, **no AVX1** | Intel SDE — AVX1 is then also emulated (slower still) | [Expected] / [Unverified] — never run on 1st-gen i5/i7 |
 | Intel Core 2 / Pentium / Celeron (pre-Nehalem) | v1 (no SSE4.2/POPCNT) | — | [Not supported] — below the `.NET 11` x86-64-v2 baseline |
 | AMD FX Bulldozer / Piledriver (FX-4xxx/6xxx/8xxx, 2011–2014) | v2 + AVX1, no AVX2 | Intel SDE required; AMD host is not a supported SDE target | [Unverified] — try at your own risk |
 | AMD Steamroller / Excavator APUs (2014–2015) | mix of v2/v3 features | Likely native if the core exposes full v3 | [Unverified] |
@@ -62,6 +62,27 @@ x86-64 microarchitecture levels: **v1** = baseline x86-64; **v2** = SSE4.2, POPC
 
 Practical rule: **if the CPU has AVX2 + FMA3 + BMI1 + BMI2 + F16C, run `RustClient.exe` directly without SDE**
 (and without EAC, offline). If it has AVX1 but not AVX2, use FerroBridge (SDE). If it lacks SSE4.2/POPCNT, it is out.
+
+### Older Intel Core i5 / i7 — which path for which part
+
+The generation is all that matters (it decides the ISA level). Common desktop parts:
+
+| Part (examples) | Generation | Level | Client path | Status |
+|---|---|---|---|---|
+| Core i7-920, 930, 940, 950, 960, 965, 975, 980, 980X, 990X (Bloomfield, 2008–2010) | 1st | v2, no AVX1 | Intel SDE (AVX1 also emulated) | [Unverified] |
+| Core i7-860, 870, 875K, 880; Core i5-750, 760 (Lynnfield, 2009); Core i5-650, 655K, 660, 661, 670, 680 (Clarkdale, 2010) | 1st | v2, no AVX1 | Intel SDE (AVX1 also emulated) | [Unverified] |
+| Core i7-2600, 2600K, 2700K, 2650, 2700, 3820, 3930K, 3960X, 3970X; Core i5-2300, 2320, 2400, 2500, 2500K, 2550K (Sandy Bridge, 2011) | 2nd | v2 + AVX1 | Intel SDE | [Expected] |
+| Core i7-3770, 3770K, 3770T, 4820K, 4930K, 4960X; Core i5-3330, 3350P, 3450, 3470, 3550, 3570, 3570K (Ivy Bridge, 2012) | 3rd | v2 + AVX1 | Intel SDE | [Expected] — same ISA path as the tested Xeon E5-2697 v2 |
+| Core i7-4770, 4770K, 4790, 4790K, 5820K, 5930K, 5960X; Core i5-4430, 4440, 4460, 4570, 4590, 4670, 4670K, 4690, 4690K (Haswell, 2013) | 4th | v3 | **Native** — run `RustClient.exe` without SDE | [Expected] |
+| Core i7-6700K, 6700, 7700K, 8700K, 9700K, 10700K, 12700K, 13700K, 14700K; Core i5-6600K, 6500, 7600K, 8400, 9400F, 10400F, 12400F, 13400F, 14600K (Skylake → Raptor Lake, 2015–2023) | 6th–14th | v3 | **Native** — run `RustClient.exe` without SDE | [Expected] |
+
+Notes for older i5/i7 systems:
+
+- SDE is passed `-chip_check_disable 1` by the launcher, so it does not refuse to run on a non-Haswell (or non-Intel) CPU.
+  The 1st-gen parts lack AVX1 as well, so SDE must emulate everything the client's v3 code does — expect it to be
+  **slower than the Ivy Bridge measurement**, especially during boot. Not verified.
+- The GPU rule is unchanged (see §3): these systems need a **Vulkan-capable discrete GPU with ~8 GB VRAM or more**
+  (the 1st–3rd gen Intel integrated graphics do not meet this). The CPU only decides native vs SDE.
 
 ---
 

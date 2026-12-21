@@ -4,9 +4,9 @@
 
 > **Found, researched and documented by Vortex Systems.**
 
-[![Download FerroBridge v1.0.0](https://img.shields.io/badge/Download-FerroBridge%20v1.0.0%20(zip)-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/veljkoviicc/FerroBridge/releases/latest/download/FerroBridge-v1.0.0.zip)
+[![Download FerroBridge v1.1.0](https://img.shields.io/badge/Download-FerroBridge%20v1.1.0%20(zip)-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/veljkoviicc/FerroBridge/releases/latest/download/FerroBridge-v1.1.0.zip)
 
-**[Download the one-click launcher (FerroBridge-v1.0.0.zip)](https://github.com/veljkoviicc/FerroBridge/releases/latest/download/FerroBridge-v1.0.0.zip)** — extract, double-click `FerroBridge.cmd` (see [Quick start](#quick-start-double-click-ferrobridgecmd)). All downloads: [Releases](https://github.com/veljkoviicc/FerroBridge/releases).
+**[Download the one-click launcher (FerroBridge-v1.1.0.zip)](https://github.com/veljkoviicc/FerroBridge/releases/latest/download/FerroBridge-v1.1.0.zip)** — extract, double-click `FerroBridge.cmd` (see [Quick start](#quick-start-double-click-ferrobridgecmd)). All downloads: [Releases](https://github.com/veljkoviicc/FerroBridge/releases).
 
 FerroBridge is a bridge for running the Rust *New Engine* (Ferrite) client on CPUs that lack the instruction sets its `.NET 11 NativeAOT` build requires (AVX2, FMA3, BMI1, BMI2, F16C) — here an **Ivy Bridge-EP** platform (2× Xeon E5-2697 v2, 48 logical CPUs, GTX 1080 Ti, Windows 11).
 The only method that boots the unmodified client is **Intel SDE 10.17.0**. On top of it, an offline dedicated-server setup using the shipped Ferrite server lets the SDE-emulated client **join a local server and enter the world**, reaching **27–41 FPS** in-world on the tested hardware.
@@ -45,9 +45,9 @@ Short version — **nothing is patched and there is no whitelist**; `RustClient.
 
 | CPU family | Runs the client | Status |
 |---|---|---|
-| Intel Haswell (4th gen, 2013)+, Xeon E5 v3/v4+, AMD Ryzen (Zen 1+) / EPYC — i.e. x86-64-v3 | Native, no SDE needed | Expected (not tested here) |
-| Intel Sandy Bridge (2nd gen), Ivy Bridge (3rd gen), Xeon E5 v1/v2 — x86-64-v2 + AVX1 | **Intel SDE** via FerroBridge | **Tested** on Xeon E5-2697 v2; Sandy Bridge expected |
-| Intel Nehalem / Westmere (2008–2010), AMD FX Bulldozer/Piledriver | Intel SDE (all AVX emulated; AMD hosts unverified) | Unverified |
+| Intel Core i5 / i7 4th gen (Haswell, 2013)+, Xeon E5 v3/v4+, AMD Ryzen (Zen 1+) / EPYC — i.e. x86-64-v3 | Native, no SDE needed | Expected (not tested here) |
+| Intel Core i5 / i7 2nd–3rd gen (Sandy Bridge 2xxx, Ivy Bridge 3xxx), Xeon E5 v1/v2 — x86-64-v2 + AVX1 | **Intel SDE** via FerroBridge | **Tested** on Xeon E5-2697 v2 (same ISA); desktop i5/i7 expected |
+| Intel Core i7 / i5 1st gen (Nehalem / Westmere: i7-9xx, i7-8xx, i5-7xx, i5-6xx, 2008–2010), AMD FX Bulldozer/Piledriver | Intel SDE (AVX1 also emulated; slower; AMD hosts unverified) | Unverified |
 | Core 2 / Pentium (below x86-64-v2), ARM64, non-x86 | — | Not supported |
 
 **GPUs** (Vulkan is required; the GPU is never emulated)
@@ -93,7 +93,7 @@ The launcher prints the detected CPU and GPU at start; the client prints a `CPU`
 
 ### Quick start: double-click `FerroBridge.cmd`
 
-Download the launcher: **[FerroBridge-v1.0.0.zip](https://github.com/veljkoviicc/FerroBridge/releases/latest/download/FerroBridge-v1.0.0.zip)** (or use [`FerroBridge.cmd`](FerroBridge.cmd) + [`FerroBridge.ps1`](FerroBridge.ps1) from this repo). Extract the zip wherever you like and double-click `FerroBridge.cmd`; Intel SDE 10.17.0 must be available (put `sde.exe` at `C:\sde\sde.exe`, or pass `-SdeExe <path>` as shown below). If Windows shows a "protected your PC" prompt for the downloaded file, choose "More info" → "Run anyway" (or right-click the zip → Properties → Unblock before extracting).
+Download the launcher: **[FerroBridge-v1.1.0.zip](https://github.com/veljkoviicc/FerroBridge/releases/latest/download/FerroBridge-v1.1.0.zip)** (or use [`FerroBridge.cmd`](FerroBridge.cmd) + [`FerroBridge.ps1`](FerroBridge.ps1) from this repo). Extract the zip wherever you like and double-click `FerroBridge.cmd`; Intel SDE 10.17.0 must be available (put `sde.exe` at `C:\sde\sde.exe`, or pass `-SdeExe <path>` as shown below). If Windows shows a "protected your PC" prompt for the downloaded file, choose "More info" → "Run anyway" (or right-click the zip → Properties → Unblock before extracting).
 
 [`FerroBridge.cmd`](FerroBridge.cmd) (calls [`FerroBridge.ps1`](FerroBridge.ps1)) does the whole launch for you:
 
