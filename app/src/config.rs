@@ -84,28 +84,28 @@ pub fn cvar_defs() -> Vec<CvarDef> {
         CvarDef {
             key: "shadowcaching.enabled",
             ty: CvarValueType::Bool,
-            default_view: "False (current)",
+            default_view: "Stock value: False (baseline)",
             title: "Shadow caching",
             note: "Caches static shadow maps instead of re-rendering them every frame. No visual change expected; A/B measurement pending.",
         },
         CvarDef {
             key: "culling.toggle",
             ty: CvarValueType::Bool,
-            default_view: "False (current)",
+            default_view: "Stock value: False (baseline)",
             title: "Culling system",
             note: "Enables visibility culling. Should reduce draw work; verify no visible pop-in. A/B measurement pending.",
         },
         CvarDef {
             key: "indirect_instancing.enabled",
             ty: CvarValueType::Bool,
-            default_view: "False (current)",
+            default_view: "Stock value: False (baseline)",
             title: "Indirect instancing",
             note: "GPU-driven instancing path. A/B measurement pending.",
         },
         CvarDef {
             key: "graphics.reflexmode",
             ty: CvarValueType::Int,
-            default_view: "1 (current)",
+            default_view: "Stock value: 1 (baseline)",
             title: "NVIDIA Reflex mode",
             note: "0 = off, 1 = on. Latency feature, not a quality setting. A/B measurement pending.",
         },
@@ -132,24 +132,32 @@ pub fn read_cvar(cfg_text: &str, key: &str) -> Option<String> {
 }
 
 pub fn set_cvar(cfg_text: &str, key: &str, value: &str) -> String {
+    let eol = if cfg_text.contains("\r\n") { "\r\n" } else { "\n" };
+    let trailing = cfg_text.ends_with('\n');
     let mut out = String::new();
     let mut found = false;
     for line in cfg_text.lines() {
         let t = line.trim_start();
-        let is_key = t.strip_prefix(key).map(|r| r.starts_with(char::is_whitespace)).unwrap_or(false);
-        if is_key && !found {
-            out.push_str(&format!("{key} {value}"));
+        let rest = t.strip_prefix(key).filter(|r| r.starts_with(char::is_whitespace));
+        if let Some(rest) = rest.filter(|_| !found) {
+            let old = rest.trim();
+            let formatted = if old.starts_with('"') && !(value.starts_with('"') && value.ends_with('"')) {
+                format!("{key} \"{value}\"")
+            } else {
+                format!("{key} {value}")
+            };
+            out.push_str(&formatted);
             found = true;
         } else {
             out.push_str(line);
         }
-        out.push('\n');
+        out.push_str(eol);
     }
     if !found {
-        if !out.ends_with('\n') && !out.is_empty() {
-            out.push('\n');
-        }
-        out.push_str(&format!("{key} {value}\n"));
+        out.push_str(&format!("{key} {value}{eol}"));
+    } else if !trailing {
+        let n = out.len() - eol.len();
+        out.truncate(n);
     }
     out
 }
@@ -278,5 +286,15 @@ mod tests {
         let out = set_cvar(cfg, "culling.toggle", "True");
         assert_eq!(read_cvar(&out, "culling.env").as_deref(), Some("True"));
         assert_eq!(read_cvar(&out, "culling.toggle").as_deref(), Some("True"));
+    }
+
+    #[test]
+    fn crlf_and_quoting_preserved() {
+        let cfg = "a.b 1\r\nshadowcaching.enabled \"False\"\r\nc.d 2\r\n";
+        let out = set_cvar(cfg, "shadowcaching.enabled", "True");
+        assert_eq!(out, "a.b 1\r\nshadowcaching.enabled \"True\"\r\nc.d 2\r\n");
+        assert!(!out.replace("\r\n", "").contains('\n'));
+        let lf = "shadowcaching.enabled False\nx 1\n";
+        assert_eq!(set_cvar(lf, "shadowcaching.enabled", "True"), "shadowcaching.enabled True\nx 1\n");
     }
 }
