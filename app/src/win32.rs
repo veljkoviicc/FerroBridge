@@ -26,6 +26,88 @@ extern "system" {
     pub fn Process32NextW(snapshot: HANDLE, entry: *mut PROCESSENTRY32W) -> BOOL;
     pub fn CloseHandle(handle: HANDLE) -> BOOL;
     pub fn GetSystemDirectoryW(buffer: *mut u16, size: UINT) -> UINT;
+    fn CreateJobObjectW(attrs: *mut c_void, name: *const u16) -> HANDLE;
+    fn SetInformationJobObject(job: HANDLE, class: i32, info: *mut c_void, len: u32) -> BOOL;
+    fn AssignProcessToJobObject(job: HANDLE, process: HANDLE) -> BOOL;
+    fn TerminateJobObject(job: HANDLE, exit_code: u32) -> BOOL;
+}
+
+/// Job object with KILL_ON_JOB_CLOSE: killing SDE also kills RustClient it spawned,
+/// stopping RustDedicated also stops any crash-handler child.
+pub struct Job(isize);
+
+impl Job {
+    pub fn kill_on_close() -> Option<Job> {
+        #[repr(C)]
+        struct BasicLimit {
+            per_process_user_time_limit: i64,
+            per_job_user_time_limit: i64,
+            limit_flags: u32,
+            minimum_working_set_size: usize,
+            maximum_working_set_size: usize,
+            active_process_limit: u32,
+            affinity: usize,
+            priority_class: u32,
+            scheduling_class: u32,
+        }
+        #[repr(C)]
+        struct IoCounters {
+            read_operation_count: u64,
+            write_operation_count: u64,
+            other_operation_count: u64,
+            read_transfer_count: u64,
+            write_transfer_count: u64,
+            other_transfer_count: u64,
+        }
+        #[repr(C)]
+        struct ExtendedLimit {
+            basic: BasicLimit,
+            io: IoCounters,
+            process_memory_limit: usize,
+            job_memory_limit: usize,
+            peak_process_memory_used: usize,
+            peak_job_memory_used: usize,
+        }
+        const JOB_OBJECT_EXTENDED_LIMIT_INFORMATION: i32 = 9;
+        const JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE: u32 = 0x2000;
+        unsafe {
+            let job = CreateJobObjectW(std::ptr::null_mut(), std::ptr::null());
+            if job.is_null() {
+                return None;
+            }
+            let mut info: ExtendedLimit = std::mem::zeroed();
+            info.basic.limit_flags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+            let ok = SetInformationJobObject(
+                job,
+                JOB_OBJECT_EXTENDED_LIMIT_INFORMATION,
+                &mut info as *mut ExtendedLimit as *mut c_void,
+                std::mem::size_of::<ExtendedLimit>() as u32,
+            );
+            if ok == 0 {
+                CloseHandle(job);
+                return None;
+            }
+            Some(Job(job as isize))
+        }
+    }
+
+    pub fn assign(&self, process: *mut c_void) -> bool {
+        unsafe { AssignProcessToJobObject(self.0 as HANDLE, process) != 0 }
+    }
+
+    pub fn terminate(&self) {
+        unsafe {
+            TerminateJobObject(self.0 as HANDLE, 1);
+        }
+    }
+}
+
+impl Drop for Job {
+    fn drop(&mut self) {
+        unsafe {
+            CloseHandle(self.0 as HANDLE);
+        }
+    }
 }
 
 #[link(name = "powrprof", kind = "raw-dylib")]

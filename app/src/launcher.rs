@@ -3,6 +3,7 @@
 use std::collections::HashSet;
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom};
+use std::os::windows::io::AsRawHandle;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::{Arc, Mutex};
@@ -44,7 +45,7 @@ impl Default for ClientStatus {
 #[derive(Clone)]
 pub struct ClientLauncher {
     status: Arc<Mutex<ClientStatus>>,
-    child: Arc<Mutex<Option<Child>>>,
+    child: Arc<Mutex<Option<(Child, Option<crate::win32::Job>)>>>,
 }
 
 impl ClientLauncher {
@@ -105,6 +106,12 @@ impl ClientLauncher {
             cmd.stderr(Stdio::null());
         }
         let child = cmd.spawn().map_err(|e| format!("failed to start SDE: {e}"))?;
+        let job = crate::win32::Job::kill_on_close();
+        if let Some(j) = &job {
+            if !j.assign(child.as_raw_handle() as *mut std::ffi::c_void) {
+                crate::logging::warn("launcher", "could not assign SDE process to job object");
+            }
+        }
 
         st.phase = ClientPhase::Booting;
         st.pid = Some(child.id());
@@ -123,7 +130,7 @@ impl ClientLauncher {
             ),
         );
         if let Ok(mut c) = self.child.lock() {
-            *c = Some(child);
+            *c = Some((child, job));
         }
         drop(st);
 
@@ -196,7 +203,7 @@ impl ClientLauncher {
                 }
                 let mut exit_code: Option<String> = None;
                 if let Ok(mut guard) = slot.lock() {
-                    if let Some(c) = guard.as_mut() {
+                    if let Some((c, _job)) = guard.as_mut() {
                         match c.try_wait() {
                             Ok(Some(code)) => exit_code = Some(format!("client exited (code {code})")),
                             Ok(None) => {}
@@ -224,7 +231,10 @@ impl ClientLauncher {
 
     pub fn stop(&self) -> Result<(), String> {
         if let Ok(mut guard) = self.child.lock() {
-            if let Some(mut c) = guard.take() {
+            if let Some((mut c, job)) = guard.take() {
+                if let Some(j) = &job {
+                    j.terminate();
+                }
                 let _ = c.kill();
                 let _ = c.wait();
             }

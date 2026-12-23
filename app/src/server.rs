@@ -2,6 +2,7 @@
 
 use std::fs::File;
 use std::net::UdpSocket;
+use std::os::windows::io::AsRawHandle;
 use std::os::windows::process::CommandExt;
 use std::process::{Child, Command, Stdio};
 use std::sync::{Arc, Mutex};
@@ -45,7 +46,7 @@ impl Default for ServerStatus {
 #[derive(Clone)]
 pub struct ServerManager {
     status: Arc<Mutex<ServerStatus>>,
-    child: Arc<Mutex<Option<Child>>>,
+    child: Arc<Mutex<Option<(Child, Option<crate::win32::Job>)>>>,
 }
 
 impl ServerManager {
@@ -134,6 +135,12 @@ impl ServerManager {
             .creation_flags(CREATE_NO_WINDOW)
             .spawn()
             .map_err(|e| format!("failed to start server: {e}"))?;
+        let job = crate::win32::Job::kill_on_close();
+        if let Some(j) = &job {
+            if !j.assign(child.as_raw_handle() as *mut std::ffi::c_void) {
+                crate::logging::warn("server", "could not assign server process to job object");
+            }
+        }
 
         st.phase = ServerPhase::Starting;
         st.pid = Some(child.id());
@@ -143,7 +150,7 @@ impl ServerManager {
         st.stage = "process started".into();
         crate::logging::info("server", &format!("started RustDedicated pid={} port={}", child.id(), s.server_port));
         if let Ok(mut c) = self.child.lock() {
-            *c = Some(child);
+            *c = Some((child, job));
         }
         drop(st);
 
@@ -158,7 +165,7 @@ impl ServerManager {
                 std::thread::sleep(Duration::from_millis(500));
                 let mut exited: Option<String> = None;
                 if let Ok(mut guard) = child_slot.lock() {
-                    if let Some(c) = guard.as_mut() {
+                    if let Some((c, _job)) = guard.as_mut() {
                         if let Ok(Some(code)) = c.try_wait() {
                             exited = Some(format!("server process exited early (code {code})"));
                         }
@@ -224,9 +231,12 @@ impl ServerManager {
     }
 }
 
-fn stop_child(slot: &Arc<Mutex<Option<Child>>>) -> Result<(), String> {
+fn stop_child(slot: &Arc<Mutex<Option<(Child, Option<crate::win32::Job>)>>>) -> Result<(), String> {
     if let Ok(mut guard) = slot.lock() {
-        if let Some(mut c) = guard.take() {
+        if let Some((mut c, job)) = guard.take() {
+            if let Some(j) = &job {
+                j.terminate();
+            }
             let _ = c.kill();
             let _ = c.wait();
         }
