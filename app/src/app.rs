@@ -31,20 +31,6 @@ pub enum Page {
 }
 
 impl Page {
-    pub const ALL: [Page; 12] = [
-        Page::Dashboard,
-        Page::Hardware,
-        Page::CpuCompat,
-        Page::Gpu,
-        Page::Dependencies,
-        Page::RustStaging,
-        Page::ServerMgr,
-        Page::Launcher,
-        Page::Profiles,
-        Page::Benchmark,
-        Page::Diagnostics,
-        Page::Settings,
-    ];
     pub fn label(&self) -> &'static str {
         match self {
             Page::Dashboard => "Dashboard",
@@ -61,8 +47,14 @@ impl Page {
             Page::Settings => "Settings",
         }
     }
-    pub fn number(&self) -> usize {
-        Page::ALL.iter().position(|p| p == self).unwrap_or(0) + 1
+    pub fn groups() -> [(&'static str, &'static [Page]); 5] {
+        [
+            ("OVERVIEW", &[Page::Dashboard]),
+            ("ANALYSIS", &[Page::Hardware, Page::CpuCompat, Page::Gpu, Page::Dependencies, Page::RustStaging]),
+            ("RUN", &[Page::ServerMgr, Page::Launcher]),
+            ("TUNING", &[Page::Profiles, Page::Benchmark]),
+            ("TOOLS", &[Page::Diagnostics, Page::Settings]),
+        ]
     }
 }
 
@@ -155,7 +147,7 @@ impl FerroBridgeApp {
             }
         }
         if self.sde_path.is_some() {
-            self.last_action = format!("SDE: {}", self.sde_path.as_ref().unwrap().display());
+            self.last_action = "Intel SDE detected · RustStaging ready".into();
         }
         if let Some(rep) = &self.report {
             self.verdict = Some(compat::evaluate(
@@ -285,88 +277,187 @@ impl FerroBridgeApp {
         let _ = self.server.stop();
         self.last_action = "Session stopped".into();
     }
+
+    fn session_status_line(&self) -> String {
+        let sp = self.server.status().phase;
+        let cp = self.launcher.status().phase;
+        let client_active = self.launcher.is_active();
+        match (&sp, &cp) {
+            (ServerPhase::Failed(e), _) => format!("Session failed: server: {e}"),
+            (_, ClientPhase::Failed(e)) => format!("Session failed: client: {e}"),
+            (ServerPhase::Running, _) if !client_active => {
+                "Server ready - launching research client under Intel SDE...".into()
+            }
+            (ServerPhase::Running, ClientPhase::Booting) => {
+                "Research session active - server RUNNING, client BOOTING under Intel SDE".into()
+            }
+            (ServerPhase::Running, ClientPhase::Menu) => {
+                "Research session active - server RUNNING, client AT MENU".into()
+            }
+            (ServerPhase::Running, ClientPhase::Exited(_)) => {
+                "Research client exited - local server still RUNNING".into()
+            }
+            (ServerPhase::Starting, _) | (ServerPhase::Stopped, _) if !client_active => {
+                "Starting local server...".into()
+            }
+            (_, ClientPhase::Stopped) if !client_active => "Research session ended".into(),
+            _ => "Research session active".into(),
+        }
+    }
 }
 
 impl eframe::App for FerroBridgeApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         ui.ctx().request_repaint_after(Duration::from_millis(400));
 
-        egui::Panel::top("top").show(ui, |ui| {
-            ui.horizontal(|ui| {
-                ui.add_space(4.0);
-                ui.label(egui::RichText::new("FERROBRIDGE").strong().size(18.0).color(theme::ACCENT));
-                ui.label(egui::RichText::new("built by Vortex Systems").size(11.0).color(theme::MUTED));
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if let Some(v) = &self.verdict {
-                        let (txt, col) = verdict_badge(v.level);
-                        theme::badge(ui, txt, col);
-                    }
+        egui::Panel::top("top")
+            .frame(egui::Frame::new().fill(theme::BG).inner_margin(egui::Margin::symmetric(14, 8)))
+            .show(ui, |ui| {
+                ui.horizontal(|ui| {
+                    let (rect, _) = ui.allocate_exact_size(egui::vec2(28.0, 28.0), egui::Sense::hover());
+                    ui.painter().rect_filled(rect, egui::CornerRadius::same(7), theme::ACCENT);
+                    ui.painter().text(
+                        rect.center(),
+                        egui::Align2::CENTER_CENTER,
+                        "FB",
+                        egui::FontId::proportional(12.5),
+                        egui::Color32::from_rgb(20, 12, 8),
+                    );
+                    ui.add_space(4.0);
+                    ui.vertical(|ui| {
+                        ui.add_space(1.0);
+                        ui.label(egui::RichText::new("FERROBRIDGE").strong().size(15.5).color(theme::TEXT));
+                        ui.label(egui::RichText::new("Ferrite compatibility & performance platform").size(10.0).color(theme::MUTED));
+                    });
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if let Some(v) = &self.verdict {
+                            let (txt, col) = verdict_badge(v.level);
+                            theme::badge(ui, txt, col);
+                        }
+                        match crate::win32::eac_running() {
+                            Some(_) => theme::badge(ui, "EAC RUNNING", theme::ERR),
+                            None => theme::badge(ui, "EAC OFF", theme::MUTED),
+                        };
+                        ui.label(egui::RichText::new(format!("v{}  /  {}", env!("CARGO_PKG_VERSION"), self.page.label())).size(11.5).color(theme::MUTED));
+                    });
                 });
             });
-        });
 
         egui::Panel::left("nav")
             .resizable(false)
-            .exact_size(210.0)
+            .exact_size(214.0)
+            .frame(egui::Frame::new().fill(theme::BG).inner_margin(egui::Margin::symmetric(10, 8)))
             .show(ui, |ui| {
-                ui.add_space(6.0);
-                for p in Page::ALL {
-                    let text = format!("{:>2}.  {}", p.number(), p.label());
-                    let selected = self.page == p;
-                    let text = egui::RichText::new(text).color(if selected { theme::ACCENT } else { theme::TEXT });
-                    let resp = ui.add_sized([ui.available_width(), 28.0], egui::Button::new(text).selected(selected));
-                    if resp.clicked() {
-                        self.page = p;
-                        if p == Page::Profiles {
+                for (gi, (title, pages)) in Page::groups().iter().enumerate() {
+                    if gi > 0 {
+                        ui.add_space(8.0);
+                    }
+                    ui.label(egui::RichText::new(*title).size(9.5).strong().color(theme::MUTED));
+                    ui.add_space(1.0);
+                    for p in pages.iter() {
+                        if nav_button(ui, *p, &mut self.page) && *p == Page::Profiles {
                             self.reload_cvars();
                             self.backups = config::list_backups();
                         }
                     }
                 }
-                ui.add_space(12.0);
+                ui.add_space(10.0);
                 ui.separator();
                 ui.add_space(6.0);
                 let (stxt, scol) = server_badge(self.server.status().phase.clone());
                 ui.horizontal(|ui| {
-                    ui.label(egui::RichText::new("Server").color(theme::MUTED));
+                    ui.label(egui::RichText::new("Server").size(12.0).color(theme::MUTED));
                     theme::badge(ui, stxt, scol);
                 });
                 let (ctxt, ccol) = client_badge(self.launcher.status().phase.clone());
                 ui.horizontal(|ui| {
-                    ui.label(egui::RichText::new("Client").color(theme::MUTED));
+                    ui.label(egui::RichText::new("Client").size(12.0).color(theme::MUTED));
                     theme::badge(ui, ctxt, ccol);
                 });
-                ui.add_space(4.0);
-                ui.label(egui::RichText::new("Offline research mode only.").size(11.0).color(theme::MUTED));
-                ui.label(egui::RichText::new("EAC is never started.").size(11.0).color(theme::MUTED));
+                ui.add_space(6.0);
+                theme::badge(ui, "OFFLINE RESEARCH MODE", theme::INFO);
+                ui.add_space(2.0);
+                ui.label(egui::RichText::new("EAC is never started. Localhost only.").size(10.5).color(theme::MUTED));
             });
 
-        egui::Panel::bottom("status").show(ui, |ui| {
-            ui.horizontal(|ui| {
-                ui.label(egui::RichText::new(&self.last_action).size(11.5).color(theme::MUTED));
+        egui::Panel::bottom("status")
+            .frame(egui::Frame::new().fill(theme::BG).inner_margin(egui::Margin::symmetric(14, 6)))
+            .show(ui, |ui| {
+                ui.horizontal(|ui| {
+                    let action = if self.last_action.starts_with("Starting complete research session") {
+                        self.session_status_line()
+                    } else {
+                        self.last_action.clone()
+                    };
+                    ui.label(egui::RichText::new(action).size(11.5).color(theme::MUTED));
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.label(
+                            egui::RichText::new(format!("data: {}", paths::app_data_dir().display()))
+                                .size(10.5)
+                                .color(theme::MUTED),
+                        );
+                        match &self.sde_path {
+                            Some(p) => theme::badge(ui, "SDE FOUND", theme::OK).on_hover_text(p.display().to_string()),
+                            None => theme::badge(ui, "SDE MISSING", theme::WARN),
+                        };
+                    });
+                });
             });
-        });
 
-        egui::CentralPanel::default().show(ui, |ui| {
-            egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-                ui.add_space(4.0);
-                match self.page {
-                    Page::Dashboard => self.page_dashboard(ui),
-                    Page::Hardware => self.page_hardware(ui),
-                    Page::CpuCompat => self.page_cpu_compat(ui),
-                    Page::Gpu => self.page_gpu(ui),
-                    Page::Dependencies => self.page_dependencies(ui),
-                    Page::RustStaging => self.page_ruststaging(ui),
-                    Page::ServerMgr => self.page_server(ui),
-                    Page::Launcher => self.page_launcher(ui),
-                    Page::Profiles => self.page_profiles(ui),
-                    Page::Benchmark => self.page_benchmark(ui),
-                    Page::Diagnostics => self.page_diagnostics(ui),
-                    Page::Settings => self.page_settings(ui),
-                }
-                ui.add_space(16.0);
+        egui::CentralPanel::default()
+            .frame(egui::Frame::new().fill(theme::PANEL).inner_margin(egui::Margin::symmetric(18, 10)))
+            .show(ui, |ui| {
+                egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+                    match self.page {
+                        Page::Dashboard => self.page_dashboard(ui),
+                        Page::Hardware => self.page_hardware(ui),
+                        Page::CpuCompat => self.page_cpu_compat(ui),
+                        Page::Gpu => self.page_gpu(ui),
+                        Page::Dependencies => self.page_dependencies(ui),
+                        Page::RustStaging => self.page_ruststaging(ui),
+                        Page::ServerMgr => self.page_server(ui),
+                        Page::Launcher => self.page_launcher(ui),
+                        Page::Profiles => self.page_profiles(ui),
+                        Page::Benchmark => self.page_benchmark(ui),
+                        Page::Diagnostics => self.page_diagnostics(ui),
+                        Page::Settings => self.page_settings(ui),
+                    }
+                    ui.add_space(16.0);
+                });
             });
-        });
+    }
+}
+
+fn nav_button(ui: &mut egui::Ui, page: Page, current: &mut Page) -> bool {
+    let selected = *current == page;
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 30.0), egui::Sense::click());
+    let resp = resp.on_hover_cursor(egui::CursorIcon::PointingHand);
+    let hovered = resp.hovered();
+    let bg = if selected {
+        theme::ACCENT_SOFT
+    } else if hovered {
+        theme::CARD
+    } else {
+        egui::Color32::TRANSPARENT
+    };
+    ui.painter().rect_filled(rect, egui::CornerRadius::same(6), bg);
+    if selected {
+        let bar = egui::Rect::from_min_size(rect.left_top() + egui::vec2(0.0, 6.0), egui::vec2(3.0, rect.height() - 12.0));
+        ui.painter().rect_filled(bar, egui::CornerRadius::same(2), theme::ACCENT);
+    }
+    let color = if selected || hovered { theme::TEXT } else { theme::MUTED };
+    ui.painter().text(
+        rect.left_center() + egui::vec2(14.0, 0.0),
+        egui::Align2::LEFT_CENTER,
+        page.label(),
+        egui::FontId::proportional(13.0),
+        color,
+    );
+    if resp.clicked() {
+        *current = page;
+        true
+    } else {
+        false
     }
 }
 
@@ -411,6 +502,21 @@ fn client_badge(phase: ClientPhase) -> (&'static str, egui::Color32) {
     }
 }
 
+fn status_line(ui: &mut egui::Ui, name: &str, badge: &str, color: egui::Color32, detail: &str) {
+    ui.horizontal(|ui| {
+        ui.add_sized([110.0, 20.0], egui::Label::new(egui::RichText::new(name).color(theme::TEXT)));
+        ui.add_sized([72.0, 20.0], |ui: &mut egui::Ui| theme::badge(ui, badge, color));
+        if !detail.is_empty() {
+            let d = if detail.chars().count() > 52 {
+                format!("{}…", detail.chars().take(51).collect::<String>())
+            } else {
+                detail.to_string()
+            };
+            ui.label(egui::RichText::new(d).size(11.0).color(theme::MUTED)).on_hover_text(detail);
+        }
+    });
+}
+
 fn evidence_color(e: Evidence) -> egui::Color32 {
     match e {
         Evidence::TestedWorking => theme::OK,
@@ -423,23 +529,118 @@ fn evidence_color(e: Evidence) -> egui::Color32 {
 
 impl FerroBridgeApp {
     fn page_dashboard(&mut self, ui: &mut egui::Ui) {
-        ui.heading("Dashboard");
-        ui.add_space(6.0);
-
-        if let Some(v) = &self.verdict {
-            let (txt, col) = verdict_badge(v.level);
-            ui.horizontal(|ui| {
-                theme::badge(ui, txt, col);
-                ui.label(egui::RichText::new(&v.title).strong());
+        ui.horizontal(|ui| {
+            ui.heading("Dashboard");
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                ui.label(egui::RichText::new("Offline research session control center").size(11.5).color(theme::MUTED));
             });
-            ui.add_space(4.0);
-            for w in &v.warnings {
-                if !w.starts_with("SDE:") {
-                    ui.label(egui::RichText::new(format!("! {w}")).color(theme::WARN).size(12.0));
+        });
+        ui.add_space(8.0);
+
+        ui.columns(2, |cols| {
+            theme::card(&mut cols[0], "Compatibility verdict", |ui| {
+                if let Some(v) = &self.verdict {
+                    let (txt, col) = verdict_badge(v.level);
+                    ui.horizontal_wrapped(|ui| {
+                        theme::badge(ui, txt, col);
+                        ui.label(egui::RichText::new(&v.title).strong().size(13.5));
+                    });
+                    ui.add_space(4.0);
+                    ui.label(egui::RichText::new(&v.cpu_line).size(12.0).color(theme::TEXT));
+                    ui.label(egui::RichText::new(&v.gpu_line).size(12.0).color(theme::TEXT));
+                    for w in &v.warnings {
+                        if !w.starts_with("SDE:") {
+                            ui.label(egui::RichText::new(format!("! {w}")).color(theme::WARN).size(12.0));
+                        }
+                    }
+                    ui.add_space(2.0);
+                    if ui.small_button("Re-check compatibility").clicked() {
+                        self.discover();
+                        if let Some(rep) = &self.report {
+                            self.verdict = Some(compat::evaluate(
+                                &rep.cpu,
+                                &rep.gpu,
+                                self.sde_path.is_some(),
+                                self.sde_path.as_ref().map(|p| p.display().to_string()).as_deref(),
+                            ));
+                            self.last_action = "Compatibility evaluated".into();
+                        }
+                    }
+                } else {
+                    ui.label("No compatibility check yet.");
+                    if ui.button("RUN COMPATIBILITY CHECK").clicked() {
+                        self.discover();
+                        self.detect_hardware();
+                    }
                 }
-            }
-        }
-        ui.add_space(6.0);
+            });
+
+            theme::card(&mut cols[1], "Session status", |ui| {
+                let ss = self.server.status();
+                let (st, sc) = server_badge(ss.phase.clone());
+                let s_detail = match &ss.phase {
+                    crate::server::ServerPhase::Running => format!("pid {} · port {}", ss.pid.unwrap_or(0), ss.port),
+                    crate::server::ServerPhase::Failed(e) => e.clone(),
+                    _ => ss.stage.clone(),
+                };
+                status_line(ui, "Local server", st, sc, &s_detail);
+
+                let cs = self.launcher.status();
+                let (ct, cc) = client_badge(cs.phase.clone());
+                status_line(ui, "Research client", ct, cc, &cs.stage);
+
+                status_line(
+                    ui,
+                    "Easy Anti-Cheat",
+                    if crate::win32::eac_running().is_some() { "RUNNING" } else { "off" },
+                    if crate::win32::eac_running().is_some() { theme::ERR } else { theme::MUTED },
+                    "never started by FerroBridge",
+                );
+
+                match &self.sde_path {
+                    Some(p) => status_line(ui, "Intel SDE", "ready", theme::OK, &p.display().to_string()),
+                    None => status_line(ui, "Intel SDE", "missing", theme::WARN, "set the path on Dependencies"),
+                }
+            });
+        });
+
+        theme::card(ui, "Research session", |ui| {
+            ui.label(
+                egui::RichText::new(
+                    "Starts the local Ferrite dedicated server (127.0.0.1) and then launches the research client under Intel SDE. \
+                     No EAC process is ever started and nothing connects to the internet.",
+                )
+                .size(12.5)
+                .color(theme::MUTED),
+            );
+            ui.add_space(6.0);
+            let server_active = self.server.is_active();
+            let client_active = self.launcher.is_active();
+            let any_active = server_active || client_active;
+            ui.horizontal_wrapped(|ui| {
+                ui.add_enabled_ui(!any_active, |ui| {
+                    if ui.add(theme::primary_button("START COMPLETE RESEARCH SESSION")).clicked() {
+                        self.start_complete_session();
+                    }
+                });
+                ui.add_enabled_ui(any_active, |ui| {
+                    if ui.add(egui::Button::new("STOP SESSION").min_size(egui::vec2(0.0, 34.0))).clicked() {
+                        self.stop_session();
+                    }
+                });
+                ui.add_space(8.0);
+                ui.add_enabled_ui(!server_active, |ui| {
+                    if ui.button("Start local server").clicked() {
+                        self.start_server();
+                    }
+                });
+                ui.add_enabled_ui(!client_active, |ui| {
+                    if ui.button("Launch Ferrite").clicked() {
+                        self.launch_client();
+                    }
+                });
+            });
+        });
 
         ui.columns(2, |cols| {
             theme::card(&mut cols[0], "Processor", |ui| {
@@ -485,11 +686,11 @@ impl FerroBridgeApp {
                         let inst = paths::validate_install(&gd);
                         theme::kv(ui, "Path", &gd.to_string_lossy());
                         ui.horizontal(|ui| {
-                            ui.label(egui::RichText::new("Client").color(theme::MUTED));
+                            ui.add_sized([185.0, 18.0], egui::Label::new(egui::RichText::new("Client").color(theme::MUTED)));
                             if inst.client_present { theme::badge(ui, "RustClient.exe OK", theme::OK); } else { theme::badge(ui, "RustClient.exe MISSING", theme::ERR); }
                         });
                         ui.horizontal(|ui| {
-                            ui.label(egui::RichText::new("Server").color(theme::MUTED));
+                            ui.add_sized([185.0, 18.0], egui::Label::new(egui::RichText::new("Server").color(theme::MUTED)));
                             if inst.server_present { theme::badge(ui, "RustDedicated.exe OK", theme::OK); } else { theme::badge(ui, "RustDedicated.exe MISSING", theme::ERR); }
                         });
                     }
@@ -501,14 +702,14 @@ impl FerroBridgeApp {
             });
         });
 
-        theme::card(ui, "Controls", |ui| {
+        theme::card(ui, "Quick actions", |ui| {
             ui.horizontal_wrapped(|ui| {
-                if ui.add(theme::accent_button("DETECT HARDWARE")).clicked() {
+                if ui.button("Detect hardware").clicked() {
                     self.discover();
                     self.detect_hardware();
                     self.last_action = "Hardware detected".into();
                 }
-                if ui.button("CHECK COMPATIBILITY").clicked() {
+                if ui.button("Check compatibility").clicked() {
                     self.discover();
                     if let Some(rep) = &self.report {
                         self.verdict = Some(compat::evaluate(
@@ -520,37 +721,26 @@ impl FerroBridgeApp {
                         self.last_action = "Compatibility evaluated".into();
                     }
                 }
-                if ui.button("INSTALL REQUIREMENTS").clicked() {
+                if ui.button("Install requirements").clicked() {
                     self.page = Page::Dependencies;
                 }
-            });
-            ui.add_space(4.0);
-            ui.horizontal_wrapped(|ui| {
-                if ui.button("START LOCAL SERVER").clicked() {
-                    self.start_server();
+                if ui.button("Profiles").clicked() {
+                    self.page = Page::Profiles;
                 }
-                if ui.button("LAUNCH FERRITE").clicked() {
-                    self.launch_client();
-                }
-                if ui.add(theme::accent_button("START COMPLETE SESSION")).clicked() {
-                    self.start_complete_session();
-                }
-                if ui.button("STOP SESSION").clicked() {
-                    self.stop_session();
-                }
-            });
-            ui.add_space(4.0);
-            ui.horizontal_wrapped(|ui| {
-                if ui.button("RUN BENCHMARK").clicked() {
+                if ui.button("Benchmark").clicked() {
                     self.page = Page::Benchmark;
                 }
-                if ui.button("RESTORE DEFAULTS").clicked() {
+                if ui.button("Diagnostics").clicked() {
+                    self.page = Page::Diagnostics;
+                }
+                if ui.button("Restore defaults").clicked() {
                     if let Some(gd) = self.selected_game_dir() {
                         self.backups = config::list_backups();
                         if let Some(latest) = self.backups.first().cloned() {
                             match config::restore_backup(&gd, &latest) {
                                 Ok(()) => {
                                     self.profile_msg = format!("Restored {}", latest.display());
+                                    self.last_action = format!("Restored {}", latest.display());
                                     self.reload_cvars();
                                 }
                                 Err(e) => self.profile_msg = e,
@@ -960,16 +1150,24 @@ impl FerroBridgeApp {
         theme::card(ui, "Candidate levers (A/B measurement pending on the reference machine)", |ui| {
             let defs = config::cvar_defs();
             for (i, d) in defs.iter().enumerate() {
+                if i > 0 {
+                    ui.add_space(2.0);
+                    ui.separator();
+                    ui.add_space(2.0);
+                }
+                let cur = self.cvar_current.get(d.key).cloned().unwrap_or_else(|| "not set".into());
                 ui.horizontal(|ui| {
                     ui.checkbox(&mut self.cvar_override[i].0, "");
-                    ui.label(egui::RichText::new(d.title).strong());
-                    let cur = self.cvar_current.get(d.key).cloned().unwrap_or_else(|| "not set in cfg".into());
+                    ui.label(egui::RichText::new(d.title).strong().size(13.5));
                     ui.label(egui::RichText::new(format!("[{}]", d.key)).monospace().color(theme::MUTED));
-                    ui.label(egui::RichText::new(format!("current: {cur}")).color(theme::INFO)).on_hover_text(d.default_view);
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        let col = if self.cvar_override[i].0 { theme::ACCENT } else { theme::INFO };
+                        theme::badge(ui, &format!("current: {cur}"), col).on_hover_text(d.default_view);
+                    });
                 });
                 ui.horizontal(|ui| {
                     ui.add_space(24.0);
-                    ui.label("target:");
+                    ui.label(egui::RichText::new("Target value").size(12.0).color(theme::MUTED));
                     match d.ty {
                         CvarValueType::Bool => {
                             if self.cvar_override[i].1.is_empty() {
@@ -977,6 +1175,7 @@ impl FerroBridgeApp {
                             }
                             egui::ComboBox::from_id_salt(format!("cv{i}"))
                                 .selected_text(self.cvar_override[i].1.clone())
+                                .width(80.0)
                                 .show_ui(ui, |ui| {
                                     ui.selectable_value(&mut self.cvar_override[i].1, "True".into(), "True");
                                     ui.selectable_value(&mut self.cvar_override[i].1, "False".into(), "False");
@@ -986,12 +1185,11 @@ impl FerroBridgeApp {
                             if self.cvar_override[i].1.is_empty() {
                                 self.cvar_override[i].1 = "0".into();
                             }
-                            ui.add(egui::TextEdit::singleline(&mut self.cvar_override[i].1).desired_width(60.0));
+                            ui.add(egui::TextEdit::singleline(&mut self.cvar_override[i].1).desired_width(70.0));
                         }
                     }
                     ui.label(egui::RichText::new(d.note).size(11.5).color(theme::MUTED));
                 });
-                ui.add_space(4.0);
             }
             ui.horizontal(|ui| {
                 if ui.add(theme::accent_button("APPLY SELECTED")).clicked() {
