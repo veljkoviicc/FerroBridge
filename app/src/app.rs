@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 use std::path::PathBuf;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use eframe::egui;
 
@@ -74,6 +74,8 @@ pub struct FerroBridgeApp {
     pub backups: Vec<PathBuf>,
     pub hardware_json: String,
     pub last_action: String,
+    shown_page: Page,
+    page_started: Instant,
 }
 
 impl FerroBridgeApp {
@@ -97,6 +99,8 @@ impl FerroBridgeApp {
             backups: Vec::new(),
             hardware_json: String::new(),
             last_action: String::new(),
+            shown_page: Page::Dashboard,
+            page_started: Instant::now(),
         };
         app.discover();
         app.detect_hardware();
@@ -309,25 +313,36 @@ impl FerroBridgeApp {
 impl eframe::App for FerroBridgeApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         ui.ctx().request_repaint_after(Duration::from_millis(400));
+        if self.page != self.shown_page {
+            self.shown_page = self.page;
+            self.page_started = Instant::now();
+        }
+        let page_t = (self.page_started.elapsed().as_secs_f32() / 0.26).clamp(0.0, 1.0);
+        if page_t < 1.0 {
+            ui.ctx().request_repaint();
+        }
+        let page_e = theme::ease_out(page_t);
+        let ctx = ui.ctx().clone();
 
         egui::Panel::top("top")
-            .frame(egui::Frame::new().fill(theme::BG).inner_margin(egui::Margin::symmetric(14, 8)))
+            .frame(egui::Frame::new().fill(theme::BG_TOP).inner_margin(egui::Margin::symmetric(16, 9)))
             .show(ui, |ui| {
+                let r = ui.max_rect().expand2(egui::vec2(24.0, 16.0));
+                theme::vertical_gradient(ui.painter(), r, theme::BG_TOP, theme::BG);
+                theme::glow(ui.painter(), egui::pos2(r.left() + 110.0, r.top() + 4.0), 190.0, theme::ACCENT, 0.10);
+                let line = egui::Rect::from_min_size(egui::pos2(r.left(), r.bottom() - 1.0), egui::vec2(r.width() * 0.45, 1.0));
+                theme::horizontal_gradient(ui.painter(), line, theme::with_alpha(theme::ACCENT, 150), theme::with_alpha(theme::ACCENT, 0));
                 ui.horizontal(|ui| {
-                    let (rect, _) = ui.allocate_exact_size(egui::vec2(28.0, 28.0), egui::Sense::hover());
-                    ui.painter().rect_filled(rect, egui::CornerRadius::same(7), theme::ACCENT);
-                    ui.painter().text(
-                        rect.center(),
-                        egui::Align2::CENTER_CENTER,
-                        "FB",
-                        egui::FontId::proportional(12.5),
-                        egui::Color32::from_rgb(20, 12, 8),
-                    );
-                    ui.add_space(4.0);
+                    theme::logo(ui, 32.0);
+                    ui.add_space(6.0);
                     ui.vertical(|ui| {
                         ui.add_space(1.0);
-                        ui.label(egui::RichText::new("FERROBRIDGE").strong().size(15.5).color(theme::TEXT));
-                        ui.label(egui::RichText::new("Ferrite compatibility & performance platform").size(10.0).color(theme::MUTED));
+                        ui.label(egui::RichText::new("FERROBRIDGE").strong().size(16.5).color(theme::TEXT));
+                        ui.label(
+                            egui::RichText::new("Ferrite compatibility & performance platform  ·  made by Vortex Systems")
+                                .size(10.5)
+                                .color(theme::MUTED),
+                        );
                     });
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if let Some(v) = &self.verdict {
@@ -335,7 +350,7 @@ impl eframe::App for FerroBridgeApp {
                             theme::badge(ui, txt, col);
                         }
                         match crate::win32::eac_running() {
-                            Some(_) => theme::badge(ui, "EAC RUNNING", theme::ERR),
+                            Some(_) => theme::badge(ui, "EAC RUNNING", theme::pulse_color(&ctx, theme::ERR)),
                             None => theme::badge(ui, "EAC OFF", theme::MUTED),
                         };
                         ui.label(egui::RichText::new(format!("v{}  /  {}", env!("CARGO_PKG_VERSION"), self.page.label())).size(11.5).color(theme::MUTED));
@@ -345,44 +360,79 @@ impl eframe::App for FerroBridgeApp {
 
         egui::Panel::left("nav")
             .resizable(false)
-            .exact_size(214.0)
+            .exact_size(220.0)
             .frame(egui::Frame::new().fill(theme::BG).inner_margin(egui::Margin::symmetric(10, 8)))
             .show(ui, |ui| {
+                let r = ui.max_rect().expand2(egui::vec2(14.0, 14.0));
+                theme::vertical_gradient(ui.painter(), r, theme::BG, theme::PANEL_BOTTOM);
+                let mut switched = false;
                 for (gi, (title, pages)) in Page::groups().iter().enumerate() {
                     if gi > 0 {
-                        ui.add_space(8.0);
+                        ui.add_space(9.0);
                     }
-                    ui.label(egui::RichText::new(*title).size(9.5).strong().color(theme::MUTED));
-                    ui.add_space(1.0);
+                    ui.horizontal(|ui| {
+                        ui.add_space(6.0);
+                        ui.label(egui::RichText::new(*title).size(9.5).strong().color(theme::with_alpha(theme::MUTED, 200)));
+                    });
+                    ui.add_space(2.0);
                     for p in pages.iter() {
-                        if nav_button(ui, *p, &mut self.page) && *p == Page::Profiles {
-                            self.reload_cvars();
-                            self.backups = config::list_backups();
+                        if nav_button(ui, *p, &mut self.page) {
+                            switched = true;
                         }
                     }
                 }
-                ui.add_space(10.0);
-                ui.separator();
-                ui.add_space(6.0);
-                let (stxt, scol) = server_badge(self.server.status().phase.clone());
-                ui.horizontal(|ui| {
-                    ui.label(egui::RichText::new("Server").size(12.0).color(theme::MUTED));
-                    theme::badge(ui, stxt, scol);
+                if switched && self.page == Page::Profiles {
+                    self.reload_cvars();
+                    self.backups = config::list_backups();
+                }
+
+                let sp = self.server.status().phase.clone();
+                let (stxt, scol) = server_badge(sp.clone());
+                let scol = if matches!(sp, ServerPhase::Starting | ServerPhase::Running) {
+                    theme::pulse_color(&ctx, scol)
+                } else {
+                    scol
+                };
+                let cp = self.launcher.status().phase.clone();
+                let (ctxt, ccol) = client_badge(cp.clone());
+                let ccol = if matches!(cp, ClientPhase::Booting | ClientPhase::Menu) {
+                    theme::pulse_color(&ctx, ccol)
+                } else {
+                    ccol
+                };
+
+                ui.with_layout(egui::Layout::bottom_up(egui::Align::LEFT), |ui| {
+                    ui.add_space(2.0);
+                    ui.label(
+                        egui::RichText::new(format!("FerroBridge v{}  ·  © 2026", env!("CARGO_PKG_VERSION")))
+                            .size(10.0)
+                            .color(theme::MUTED),
+                    );
+                    ui.horizontal(|ui| {
+                        let (d, _) = ui.allocate_exact_size(egui::vec2(10.0, 10.0), egui::Sense::hover());
+                        theme::glow(ui.painter(), d.center(), 15.0, theme::ACCENT, 0.45);
+                        ui.painter().circle_filled(d.center(), 3.5, theme::ACCENT);
+                        ui.label(egui::RichText::new("Made by Vortex Systems").strong().size(11.5).color(theme::TEXT));
+                    });
+                    ui.add_space(8.0);
+                    ui.horizontal(|ui| {
+                        ui.add_space(2.0);
+                        ui.label(egui::RichText::new("EAC is never started. Localhost only.").size(10.5).color(theme::MUTED));
+                    });
+                    theme::badge(ui, "OFFLINE RESEARCH MODE", theme::INFO);
+                    ui.add_space(8.0);
+                    status_dot_row(ui, "Client", ctxt, ccol);
+                    status_dot_row(ui, "Server", stxt, scol);
+                    ui.add_space(4.0);
+                    ui.separator();
                 });
-                let (ctxt, ccol) = client_badge(self.launcher.status().phase.clone());
-                ui.horizontal(|ui| {
-                    ui.label(egui::RichText::new("Client").size(12.0).color(theme::MUTED));
-                    theme::badge(ui, ctxt, ccol);
-                });
-                ui.add_space(6.0);
-                theme::badge(ui, "OFFLINE RESEARCH MODE", theme::INFO);
-                ui.add_space(2.0);
-                ui.label(egui::RichText::new("EAC is never started. Localhost only.").size(10.5).color(theme::MUTED));
             });
 
         egui::Panel::bottom("status")
-            .frame(egui::Frame::new().fill(theme::BG).inner_margin(egui::Margin::symmetric(14, 6)))
+            .frame(egui::Frame::new().fill(theme::BG).inner_margin(egui::Margin::symmetric(16, 6)))
             .show(ui, |ui| {
+                let r = ui.max_rect().expand2(egui::vec2(20.0, 12.0));
+                theme::vertical_gradient(ui.painter(), r, theme::BG, theme::BG_TOP);
                 ui.horizontal(|ui| {
                     let action = if self.last_action.starts_with("Starting complete research session") {
                         self.session_status_line()
@@ -391,6 +441,8 @@ impl eframe::App for FerroBridgeApp {
                     };
                     ui.label(egui::RichText::new(action).size(11.5).color(theme::MUTED));
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.label(egui::RichText::new("Made by Vortex Systems").size(10.5).color(theme::MUTED));
+                        ui.label(egui::RichText::new("·").size(10.5).color(theme::MUTED));
                         ui.label(
                             egui::RichText::new(format!("data: {}", paths::app_data_dir().display()))
                                 .size(10.5)
@@ -405,8 +457,14 @@ impl eframe::App for FerroBridgeApp {
             });
 
         egui::CentralPanel::default()
-            .frame(egui::Frame::new().fill(theme::PANEL).inner_margin(egui::Margin::symmetric(18, 10)))
+            .frame(egui::Frame::new().fill(theme::PANEL).inner_margin(egui::Margin::symmetric(20, 12)))
             .show(ui, |ui| {
+                let r = ui.max_rect().expand(48.0);
+                theme::vertical_gradient(ui.painter(), r, theme::PANEL, theme::PANEL_BOTTOM);
+                theme::glow(ui.painter(), egui::pos2(r.right() - 140.0, r.top() + 30.0), 360.0, theme::ACCENT, 0.055);
+                theme::glow(ui.painter(), egui::pos2(r.left() + 90.0, r.bottom() - 30.0), 420.0, theme::INFO, 0.04);
+                ui.multiply_opacity(0.18 + 0.82 * page_e);
+                ui.add_space((1.0 - page_e) * 14.0);
                 egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                     match self.page {
                         Page::Dashboard => self.page_dashboard(ui),
@@ -422,36 +480,46 @@ impl eframe::App for FerroBridgeApp {
                         Page::Diagnostics => self.page_diagnostics(ui),
                         Page::Settings => self.page_settings(ui),
                     }
-                    ui.add_space(16.0);
+                    ui.add_space(18.0);
                 });
             });
     }
 }
 
+fn status_dot_row(ui: &mut egui::Ui, name: &str, text: &str, color: egui::Color32) {
+    ui.horizontal(|ui| {
+        let (d, _) = ui.allocate_exact_size(egui::vec2(10.0, 10.0), egui::Sense::hover());
+        ui.painter().circle_filled(d.center(), 3.0, color);
+        ui.add_sized([46.0, 18.0], egui::Label::new(egui::RichText::new(name).size(12.0).color(theme::MUTED)));
+        theme::badge(ui, text, color);
+    });
+}
+
 fn nav_button(ui: &mut egui::Ui, page: Page, current: &mut Page) -> bool {
     let selected = *current == page;
-    let (rect, resp) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 30.0), egui::Sense::click());
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 31.0), egui::Sense::click());
     let resp = resp.on_hover_cursor(egui::CursorIcon::PointingHand);
-    let hovered = resp.hovered();
-    let bg = if selected {
-        theme::ACCENT_SOFT
-    } else if hovered {
-        theme::CARD
-    } else {
-        egui::Color32::TRANSPARENT
-    };
-    ui.painter().rect_filled(rect, egui::CornerRadius::same(6), bg);
-    if selected {
-        let bar = egui::Rect::from_min_size(rect.left_top() + egui::vec2(0.0, 6.0), egui::vec2(3.0, rect.height() - 12.0));
-        ui.painter().rect_filled(bar, egui::CornerRadius::same(2), theme::ACCENT);
+    let id = ui.make_persistent_id(("nav", page.label()));
+    let hover_t = ui.ctx().animate_bool_with_time(id.with("hover"), resp.hovered(), 0.15);
+    let sel_t = ui.ctx().animate_bool_with_time(id.with("sel"), selected, 0.22);
+    let fill_t = hover_t.max(sel_t);
+    if fill_t > 0.01 {
+        let col = theme::lerp(theme::CARD_HOVER, theme::ACCENT_SOFT, sel_t);
+        ui.painter().rect_filled(rect, egui::CornerRadius::same(7), theme::with_alpha(col, (fill_t * 235.0) as u8));
     }
-    let color = if selected || hovered { theme::TEXT } else { theme::MUTED };
+    if sel_t > 0.01 {
+        let h = (rect.height() - 12.0) * sel_t;
+        let bar = egui::Rect::from_min_size(rect.left_center() + egui::vec2(0.0, -h / 2.0), egui::vec2(3.0, h));
+        ui.painter().rect_filled(bar, egui::CornerRadius::same(2), theme::lerp(theme::ACCENT, theme::ACCENT_HI, 0.35));
+    }
+    let col = theme::lerp(theme::MUTED, theme::TEXT, hover_t.max(sel_t));
+    let x = 15.0 + 2.0 * sel_t;
     ui.painter().text(
-        rect.left_center() + egui::vec2(14.0, 0.0),
+        rect.left_center() + egui::vec2(x, 0.0),
         egui::Align2::LEFT_CENTER,
         page.label(),
         egui::FontId::proportional(13.0),
-        color,
+        col,
     );
     if resp.clicked() {
         *current = page;
@@ -503,8 +571,12 @@ fn client_badge(phase: ClientPhase) -> (&'static str, egui::Color32) {
 }
 
 fn status_line(ui: &mut egui::Ui, name: &str, badge: &str, color: egui::Color32, detail: &str) {
+    let live = matches!(badge, "RUNNING" | "STARTING" | "BOOTING" | "AT MENU");
+    let color = if live { theme::pulse_color(ui.ctx(), color) } else { color };
     ui.horizontal(|ui| {
-        ui.add_sized([110.0, 20.0], egui::Label::new(egui::RichText::new(name).color(theme::TEXT)));
+        let (d, _) = ui.allocate_exact_size(egui::vec2(10.0, 20.0), egui::Sense::hover());
+        ui.painter().circle_filled(d.center(), 3.0, color);
+        ui.add_sized([100.0, 20.0], egui::Label::new(egui::RichText::new(name).color(theme::TEXT)));
         ui.add_sized([72.0, 20.0], |ui: &mut egui::Ui| theme::badge(ui, badge, color));
         if !detail.is_empty() {
             let d = if detail.chars().count() > 52 {
@@ -530,12 +602,17 @@ fn evidence_color(e: Evidence) -> egui::Color32 {
 impl FerroBridgeApp {
     fn page_dashboard(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
-            ui.heading("Dashboard");
+            ui.label(egui::RichText::new("Dashboard").strong().size(22.0).color(theme::TEXT));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 ui.label(egui::RichText::new("Offline research session control center").size(11.5).color(theme::MUTED));
             });
         });
-        ui.add_space(8.0);
+        ui.add_space(2.0);
+        {
+            let (rect, _) = ui.allocate_exact_size(egui::vec2(76.0, 3.0), egui::Sense::hover());
+            theme::horizontal_gradient(ui.painter(), rect, theme::ACCENT, theme::with_alpha(theme::ACCENT, 0));
+        }
+        ui.add_space(9.0);
 
         ui.columns(2, |cols| {
             theme::card(&mut cols[0], "Compatibility verdict", |ui| {
@@ -755,7 +832,7 @@ impl FerroBridgeApp {
     }
 
     fn page_hardware(&mut self, ui: &mut egui::Ui) {
-        ui.heading("Hardware Detection");
+        theme::header(ui, "Hardware Detection");
         ui.horizontal(|ui| {
             if ui.add(theme::accent_button("RE-DETECT")).clicked() {
                 self.detect_hardware();
@@ -813,7 +890,7 @@ impl FerroBridgeApp {
     }
 
     fn page_cpu_compat(&mut self, ui: &mut egui::Ui) {
-        ui.heading("CPU Compatibility");
+        theme::header(ui, "CPU Compatibility");
         ui.add_space(4.0);
         if let Some(v) = &self.verdict {
             let (txt, col) = verdict_badge(v.level);
@@ -856,7 +933,7 @@ impl FerroBridgeApp {
     }
 
     fn page_gpu(&mut self, ui: &mut egui::Ui) {
-        ui.heading("GPU Analysis");
+        theme::header(ui, "GPU Analysis");
         ui.add_space(4.0);
         if let Some(r) = &self.report {
             theme::card(ui, "Detected Vulkan devices", |ui| {
@@ -919,7 +996,7 @@ impl FerroBridgeApp {
     }
 
     fn page_dependencies(&mut self, ui: &mut egui::Ui) {
-        ui.heading("Dependencies");
+        theme::header(ui, "Dependencies");
         ui.add_space(4.0);
         if ui.button("Re-check dependencies").clicked() {
             self.discover();
@@ -966,7 +1043,7 @@ impl FerroBridgeApp {
     }
 
     fn page_ruststaging(&mut self, ui: &mut egui::Ui) {
-        ui.heading("RustStaging Installation");
+        theme::header(ui, "RustStaging Installation");
         ui.add_space(4.0);
         ui.horizontal(|ui| {
             ui.label("Folder:");
@@ -1027,7 +1104,7 @@ impl FerroBridgeApp {
     }
 
     fn page_server(&mut self, ui: &mut egui::Ui) {
-        ui.heading("Local Server Manager");
+        theme::header(ui, "Local Server Manager");
         ui.add_space(4.0);
         let st = self.server.status();
         ui.horizontal(|ui| {
@@ -1086,7 +1163,7 @@ impl FerroBridgeApp {
     }
 
     fn page_launcher(&mut self, ui: &mut egui::Ui) {
-        ui.heading("Game Launcher (Research Mode)");
+        theme::header(ui, "Game Launcher (Research Mode)");
         ui.add_space(4.0);
         let st = self.launcher.status();
         ui.horizontal(|ui| {
@@ -1143,7 +1220,7 @@ impl FerroBridgeApp {
     }
 
     fn page_profiles(&mut self, ui: &mut egui::Ui) {
-        ui.heading("Performance Profiles");
+        theme::header(ui, "Performance Profiles");
         ui.add_space(4.0);
         ui.label("In-engine cvars only (cfg/client.cfg). No visual quality preset is reduced. Every apply writes a timestamped backup first.");
         ui.add_space(4.0);
@@ -1258,7 +1335,7 @@ impl FerroBridgeApp {
     }
 
     fn page_benchmark(&mut self, ui: &mut egui::Ui) {
-        ui.heading("Benchmark");
+        theme::header(ui, "Benchmark");
         ui.add_space(4.0);
         theme::card(ui, "Reference baseline (measured on 2x Xeon E5-2697 v2 + GTX 1080 Ti)", |ui| {
             theme::kv(ui, "In-world FPS (focused)", "27-41 FPS at 2560x1440, no upscaling");
@@ -1275,7 +1352,7 @@ impl FerroBridgeApp {
     }
 
     fn page_diagnostics(&mut self, ui: &mut egui::Ui) {
-        ui.heading("Diagnostics");
+        theme::header(ui, "Diagnostics");
         ui.add_space(4.0);
         ui.horizontal(|ui| {
             if ui.button("Refresh").clicked() {
@@ -1310,7 +1387,7 @@ impl FerroBridgeApp {
     }
 
     fn page_settings(&mut self, ui: &mut egui::Ui) {
-        ui.heading("Settings");
+        theme::header(ui, "Settings");
         ui.add_space(4.0);
         theme::card(ui, "Paths", |ui| {
             ui.horizontal(|ui| {
@@ -1345,6 +1422,37 @@ impl FerroBridgeApp {
             theme::kv(ui, "Logs", &paths::logs_dir().to_string_lossy());
             theme::kv(ui, "Backups", &paths::backups_dir().to_string_lossy());
             theme::kv(ui, "Server", &paths::server_dir().to_string_lossy());
+        });
+        theme::card(ui, "About FerroBridge", |ui| {
+            ui.horizontal(|ui| {
+                theme::logo(ui, 44.0);
+                ui.add_space(8.0);
+                ui.vertical(|ui| {
+                    ui.label(egui::RichText::new(format!("FerroBridge v{}", env!("CARGO_PKG_VERSION"))).strong().size(15.0).color(theme::TEXT));
+                    ui.label(egui::RichText::new("Made by Vortex Systems").size(12.5).color(theme::ACCENT_HI));
+                    ui.label(
+                        egui::RichText::new("Ferrite compatibility & performance platform for offline localhost research.")
+                            .size(11.5)
+                            .color(theme::MUTED),
+                    );
+                });
+            });
+            ui.add_space(8.0);
+            ui.separator();
+            ui.add_space(6.0);
+            theme::kv(ui, "Developer", "Vortex Systems");
+            theme::kv(ui, "Version", env!("CARGO_PKG_VERSION"));
+            theme::kv(ui, "Tech stack", "Rust · egui/eframe · Win32");
+            theme::kv(ui, "Mode", "Offline research, localhost only");
+            ui.add_space(4.0);
+            ui.label(
+                egui::RichText::new(
+                    "EAC is never started or bypassed. Original Rust and EAC files are never modified. \
+                     Intel SDE is not bundled and is only used from an official source.",
+                )
+                .size(11.0)
+                .color(theme::MUTED),
+            );
         });
     }
 }
