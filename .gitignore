@@ -7,3 +7,4 @@ sde-external-*/
 userdata/
 work/
 *.pid
+app/target/

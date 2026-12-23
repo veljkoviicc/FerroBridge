@@ -1,0 +1,22 @@
+[package]
+name = "ferrobridge"
+version = "0.1.0"
+edition = "2021"
+description = "FerroBridge - compatibility & performance optimization platform for Rust New Engine (Ferrite) on older hardware"
+authors = ["Vortex Systems"]
+
+[[bin]]
+name = "FerroBridge"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ash = { version = "0.38", default-features = false, features = ["loaded"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+panic = "abort"
