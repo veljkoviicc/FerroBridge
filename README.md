@@ -5,8 +5,11 @@
 > **Found, researched and documented by Vortex Systems.**
 
 [![Download FerroBridge v1.1.0](https://img.shields.io/badge/Download-FerroBridge%20v1.1.0%20(zip)-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/veljkoviicc/FerroBridge/releases/latest/download/FerroBridge-v1.1.0.zip)
+[![Download FerroBridge Desktop](https://img.shields.io/badge/Download-FerroBridge.exe%20(Desktop%20v0.1.0)-ff7a34?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/veljkoviicc/FerroBridge/releases/download/desktop-v0.1.0/FerroBridge.exe)
 
-**[Download the one-click launcher (FerroBridge-v1.1.0.zip)](https://github.com/veljkoviicc/FerroBridge/releases/latest/download/FerroBridge-v1.1.0.zip)** — extract, double-click `FerroBridge.cmd` (see [Quick start](#quick-start-double-click-ferrobridgecmd)). All downloads: [Releases](https://github.com/veljkoviicc/FerroBridge/releases).
+**Two ways to run it:**
+- **Desktop app — [FerroBridge.exe (desktop-v0.1.0)](https://github.com/veljkoviicc/FerroBridge/releases/download/desktop-v0.1.0/FerroBridge.exe)** — portable Windows app with hardware detection, server manager, launcher, profiles and diagnostics. Guide: [`docs/DESKTOP_APP.md`](docs/DESKTOP_APP.md).
+- **One-click script launcher — [FerroBridge-v1.1.0.zip](https://github.com/veljkoviicc/FerroBridge/releases/latest/download/FerroBridge-v1.1.0.zip)** — extract, double-click `FerroBridge.cmd` (see [Quick start](#quick-start-double-click-ferrobridgecmd)). All downloads: [Releases](https://github.com/veljkoviicc/FerroBridge/releases).
 
 FerroBridge is a bridge for running the Rust *New Engine* (Ferrite) client on CPUs that lack the instruction sets its `.NET 11 NativeAOT` build requires (AVX2, FMA3, BMI1, BMI2, F16C) — here an **Ivy Bridge-EP** platform (2× Xeon E5-2697 v2, 48 logical CPUs, GTX 1080 Ti, Windows 11).
 The only method that boots the unmodified client is **Intel SDE 10.17.0**. On top of it, an offline dedicated-server setup using the shipped Ferrite server lets the SDE-emulated client **join a local server and enter the world**, reaching **27–41 FPS** in-world on the tested hardware.
@@ -78,6 +81,26 @@ The launcher prints the detected CPU and GPU at start; the client prints a `CPU`
 
 ---
 
+## Desktop application — `FerroBridge.exe` (made by Vortex Systems)
+
+![FerroBridge Desktop Dashboard](screenshots/desktop-app/01-dashboard.png)
+
+**[Download FerroBridge.exe (desktop-v0.1.0)](https://github.com/veljkoviicc/FerroBridge/releases/download/desktop-v0.1.0/FerroBridge.exe)** — one portable executable (Rust + egui), no installer, UI tour video and all 12 page screenshots are in [`screenshots/desktop-app/`](screenshots/desktop-app/). Full guide: [`docs/DESKTOP_APP.md`](docs/DESKTOP_APP.md).
+
+What it does:
+
+- **Hardware Detection** — CPU CPUID/XSAVE flags, topology/NUMA/caches, memory, Vulkan device (via `ash`), JSON export to `%LOCALAPPDATA%\FerroBridge\reports\`.
+- **CPU / GPU compatibility** — verdict for the detected machine (reference: *COMPATIBLE WITH EMULATION (Intel SDE)*), evidence legend and the CPU/GPU support matrices.
+- **Local Server Manager** — starts `RustDedicated.exe` hidden with the validated offline flags, parses readiness (`Server startup complete`), detects UDP port conflicts, restarts reusing `server\userdata`, tails the server log.
+- **Research Client Launcher** — EAC guard (refuses to start while EAC runs), `sde.exe -hsw -sync_avx512_state 0 -chip_check_disable 1`, `VK_LOADER_LAYERS_DISABLE=VK_LAYER_MEDAL_CAPTURE_V2`, `[Bootstrap]` stage monitor to the main menu, localhost-only target `127.0.0.1:28015`.
+- **One-click session** — `START COMPLETE RESEARCH SESSION` starts the server, waits for readiness, then launches the client under SDE; `STOP SESSION` kills the whole process tree through a Win32 Job Object.
+- **Performance Profiles** — reversible in-engine cvars in `cfg\client.cfg` with single-line diff, timestamped backup and byte-identical **Restore** (verified SHA-256).
+- **Settings / About** — path overrides, *Keep server running*, runtime data locations and the Vortex Systems credits.
+
+Quick run: download `FerroBridge.exe` → run it (SDE auto-detected from `C:\sde\sde.exe`, or set it in **Settings**) → confirm EAC is not running → Dashboard → `START COMPLETE RESEARCH SESSION` → in game **PLAY → SEARCH → `127.0.0.1:28015` → Enter**. Never use it with EAC or on protected servers.
+
+---
+
 ## Safety & scope (read first)
 
 - **No original Rust or EAC file was modified.** No DLL injection, no patching, no game-file edits. Only launch-time flags and environment variables are used.
@@ -91,7 +114,17 @@ The launcher prints the detected CPU and GPU at start; the client prints a `CPU`
 
 ## How to run — step by step
 
-### Quick start: double-click `FerroBridge.cmd`
+### Option A — desktop app: `FerroBridge.exe` (recommended)
+
+1. Download **[FerroBridge.exe (desktop-v0.1.0)](https://github.com/veljkoviicc/FerroBridge/releases/download/desktop-v0.1.0/FerroBridge.exe)** and double-click it (no install; portable exe). If SmartScreen warns about a downloaded file: *More info → Run anyway*.
+2. Make sure **Easy Anti-Cheat is not running** and that **Intel SDE 10.17.0** is available (put `sde.exe` at `C:\sde\sde.exe`, or set **Settings → sde.exe override**). RustStaging is auto-detected; override it in **Settings** if needed.
+3. On the **Dashboard** press **START COMPLETE RESEARCH SESSION**. The app starts the local server, waits for `Server startup complete` (~24–74 s), then launches `RustClient.exe` under Intel SDE and tracks the `[Bootstrap]` stages until **AT MENU** (~5 min).
+4. In the game: **PLAY → SEARCH → type `127.0.0.1:28015` → Enter**, wait for the world to load and press a key on the sleeping screen.
+5. Press **STOP SESSION** (or close the app) to terminate the server, SDE and client together.
+
+Optional: **Performance Profiles** applies reversible in-engine cvars to `cfg\client.cfg` (backup + diff + restore); **Diagnostics** shows logs. Details, screenshots and the measured no-AVX2 results: [`docs/DESKTOP_APP.md`](docs/DESKTOP_APP.md).
+
+### Option B — script launcher: double-click `FerroBridge.cmd`
 
 Download the launcher: **[FerroBridge-v1.1.0.zip](https://github.com/veljkoviicc/FerroBridge/releases/latest/download/FerroBridge-v1.1.0.zip)** (or use [`FerroBridge.cmd`](FerroBridge.cmd) + [`FerroBridge.ps1`](FerroBridge.ps1) from this repo). Extract the zip wherever you like and double-click `FerroBridge.cmd`; Intel SDE 10.17.0 must be available (put `sde.exe` at `C:\sde\sde.exe`, or pass `-SdeExe <path>` as shown below). If Windows shows a "protected your PC" prompt for the downloaded file, choose "More info" → "Run anyway" (or right-click the zip → Properties → Unblock before extracting).
 
@@ -220,8 +253,11 @@ README.md              this file
 LICENSE                MIT (Vortex Systems)
 FerroBridge.cmd        one-click launcher (double-click)
 FerroBridge.ps1        launcher logic (server + SDE client + cleanup)
+app/                   FerroBridge desktop app source (Rust + egui) + README (build/run)
 docs/                  English research reports
+  DESKTOP_APP.md                  <- desktop app guide, screenshots, measured no-AVX2 results
   HARDWARE_SUPPORT.md             <- CPU/GPU support matrix (tested / expected / unverified)
+  MASTER_ARCHITECTURE.md, MASTER_IMPLEMENTATION_PLAN.md, KNOWN_LIMITATIONS.md
   PHASE2_RESEARCH.md, COMPATIBILITY_MATRIX.md, PERFORMANCE_COMPARISON.md, NEXT_STEPS.md
   PHASE3_RESEARCH.md, PHASE3_COMPATIBILITY_MATRIX.md, PHASE3_PERFORMANCE_COMPARISON.md,
   PHASE3_NEXT_STEPS.md
@@ -229,7 +265,8 @@ docs/                  English research reports
   reference/                      <- Intel SDE --help and RustDedicated --help dumps
 data/                  raw measured CSVs (Phase 2, Phase 3, Phase 4 OSD samples, XED ISA profile)
 charts/                15 SVG charts (startup, MT scaling, SDE config matrix, boot timeline, per-LP heatmap, ...)
-screenshots/           8 curated JPEGs (2560x1440 originals downscaled to 1920x1080) with FPS/GPU/CPU OSD
+screenshots/           8 curated in-game JPEGs (2560x1440 originals downscaled to 1920x1080) with FPS/GPU/CPU OSD
+  desktop-app/          12 PNG screenshots of the FerroBridge desktop app + ui-tour.mp4 (30 s)
 scripts/phase2/        Phase 2 bench harness (bench-synthetic.ps1, bench-client.ps1, analyze-isas.js, mtbench, make-charts.js)
 scripts/phase3/        Phase 3/4 harness (avx2mix/membench sources, synth + client runs, run-phase4-client-stay.ps1)
 scripts/phase4/        local server + watchdog (start-server.ps1, monitor-system.ps1, crop-osd.ps1, ui*.ps1)
@@ -247,10 +284,12 @@ Path notes: scripts default to `C:\compat-research` (research workspace root) an
 - **Rust game files, world saves, userdata** — the game install is required locally; generated world data is machine-specific.
 - Third-party AVX2-fix project files (evaluated in Phase 2, not redistributed).
 - Compiled benchmark binaries (`.exe`, `.pdb`) — sources (`*.c`, `*.cs`, `*.js`, `*.ps1`) are included in `scripts/`.
+- **`FerroBridge.exe`** — built binary is not committed (see `.gitignore`); download it from the [desktop-v0.1.0 release](https://github.com/veljkoviicc/FerroBridge/releases/download/desktop-v0.1.0/FerroBridge.exe) or build it from [`app/`](app/README.md).
 
 ## Credit
 
 **Found, researched and documented by Vortex Systems.**
+FerroBridge desktop application (`FerroBridge.exe`) **made by Vortex Systems**.
 
 ## License
 
